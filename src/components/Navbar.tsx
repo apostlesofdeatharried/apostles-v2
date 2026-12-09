@@ -512,7 +512,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
         }`}
       >
         {/* Top corner menu toggle aligned with 64px top header */}
-        <div className="h-16 px-3 flex items-center justify-between border-b border-[rgba(228,231,236,0.06)] shrink-0">
+        <div className="h-16 px-3 flex items-center border-b border-[rgba(228,231,236,0.06)] shrink-0">
           <button
             type="button"
             onClick={() => setSidebarPinned((v) => !v)}
@@ -522,19 +522,6 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
           >
             {sidebarPinned ? <PanelLeftClose className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-
-          {isSidebarExpanded && (
-            <button
-              type="button"
-              onClick={() => onSelectTab('home')}
-              className="flex items-center gap-2 min-w-0 flex-1 pl-1.5 text-left cursor-pointer"
-            >
-              <CrimsonRoseMark size="xs" withGlow={false} />
-              <span className="aod-serif-brand text-[10.5px] leading-tight tracking-[0.16em] text-[#E4E7EC] truncate">
-                APOSTLES
-              </span>
-            </button>
-          )}
         </div>
 
         {/* Scrollable icon/label rail */}
@@ -681,7 +668,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
           >
             <CrimsonRoseMark size="sm" />
             <div className="text-left leading-none">
-              <span className="aod-serif-brand block text-[11px] sm:text-[13px] lg:text-[14px] tracking-[0.16em] sm:tracking-[0.2em] text-[#E4E7EC] group-hover:text-white whitespace-nowrap">
+              <span className="aod-serif-brand aod-serif-brand-header block text-[11.5px] sm:text-[13.5px] lg:text-[15px] text-[#E4E7EC] group-hover:text-white whitespace-nowrap">
                 APOSTLES OF DEATHMARRIED
               </span>
             </div>

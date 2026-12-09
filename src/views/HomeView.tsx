@@ -412,10 +412,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           </h1>
           <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[rgba(228,231,236,0.12)] to-[rgba(228,231,236,0.05)]" />
         </div>
-        <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] text-[#636975] font-normal">
+        <p className="text-xs sm:text-[13px] tracking-[0.14em] text-[#7E8591] font-light">
           {lang === 'ru'
-            ? 'ЗАКРЫТЫЙ МУЗЫКАЛЬНЫЙ АРХИВ И СООБЩЕСТВО'
-            : 'PRIVATE MUSIC ARCHIVE & COMMUNITY'}
+            ? 'Музыкальный архив и фан-сообщество deathmarried'
+            : 'Music archive & fan community of deathmarried'}
         </p>
       </header>
 

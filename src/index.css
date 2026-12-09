@@ -101,6 +101,10 @@
   color: #E4E7EC;
 }
 
+.aod-serif-brand-header {
+  letter-spacing: 0.09em !important;
+}
+
 .aod-serif-heading {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
   text-transform: uppercase;
@@ -526,6 +530,18 @@ input[type='range'].aod-range::-moz-range-thumb {
 .aod-epic-text-2 { animation: aod-epic-text-kf 360ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both; }
 .aod-epic-text-3 { animation: aod-epic-text-kf 360ms cubic-bezier(0.22, 1, 0.36, 1) 440ms both; }
 .aod-epic-timer { transform-origin: left center; animation: aod-epic-timer-kf 4300ms linear forwards; }
+
+/* Mobile & Desktop Fullscreen Player Sheet Motion */
+.aod-player-sheet {
+  transition:
+    transform 330ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 330ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.aod-player-sheet-dragging {
+  transition: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
