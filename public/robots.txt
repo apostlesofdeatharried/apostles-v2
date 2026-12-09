@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+Sitemap: https://apostlesofdeathmarried.ru/sitemap.xml
+Host: https://apostlesofdeathmarried.ru

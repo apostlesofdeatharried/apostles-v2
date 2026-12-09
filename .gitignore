@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+dist-server/
+coverage/
+.vercel/
+.playwright-cli/
+.DS_Store
+*.log
+.env*
+!.env.example
+data/*.db-wal
+data/*.db-shm
+!data/apostles.db
+
