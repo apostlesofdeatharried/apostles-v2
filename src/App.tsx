@@ -42,26 +42,29 @@ const ViewSkeleton: React.FC = () => (
   </div>
 );
 
+const SITE_TITLE = 'Apostles of deathmarried';
+const SITE_DESCRIPTION = 'фан-сообщество для слушателей deathmarried. первый в россии.';
+
 const TAB_TITLES: Record<AppTab, string> = {
-  home: 'APOSTLES OF DEATHMARRIED',
-  archive: 'АРХИВ — APOSTLES OF DEATHMARRIED',
-  reviews: 'РЕЦЕНЗИИ — APOSTLES OF DEATHMARRIED',
-  games: 'ИГРЫ И ИСПЫТАНИЯ — APOSTLES OF DEATHMARRIED',
-  community: 'СООБЩЕСТВО — APOSTLES OF DEATHMARRIED',
-  creations: 'ТВОРЧЕСТВО — APOSTLES OF DEATHMARRIED',
-  profile: 'ПРОФИЛЬ — APOSTLES OF DEATHMARRIED',
-  admin: 'ПАНЕЛЬ УПРАВЛЕНИЯ — APOSTLES OF DEATHMARRIED',
+  home: SITE_TITLE,
+  archive: `АРХИВ — ${SITE_TITLE}`,
+  reviews: `РЕЦЕНЗИИ — ${SITE_TITLE}`,
+  games: `ИГРЫ И ИСПЫТАНИЯ — ${SITE_TITLE}`,
+  community: `СООБЩЕСТВО — ${SITE_TITLE}`,
+  creations: `ТВОРЧЕСТВО — ${SITE_TITLE}`,
+  profile: `ПРОФИЛЬ — ${SITE_TITLE}`,
+  admin: `ПАНЕЛЬ УПРАВЛЕНИЯ — ${SITE_TITLE}`,
 };
 
 const TAB_DESCRIPTIONS: Record<AppTab, string> = {
-  home: 'фан-сообщество для слушателей deathmarried. первый в россии.',
-  archive: 'Полная дискография deathmarried: альбомы, мини-альбомы, синглы, тексты песен и аудиоархив.',
-  reviews: 'Оценки и рецензии слушателей deathmarried по 90-балльной шкале: рейтинг альбомов, синглов и треков.',
-  games: 'Музыкальные испытания и викторины по дискографии deathmarried: угадай трек, тексты и таблица лидеров.',
-  community: 'Форум и новости фан-сообщества APOSTLES OF DEATHMARRIED: обсуждения релизов и саунд-дизайна.',
-  creations: 'Галерея творчества слушателей deathmarried: артворки, каверы, видеомонтаж и биты.',
-  profile: 'Профиль участника фан-сообщества APOSTLES OF DEATHMARRIED: достижения, коллекция и история оценок.',
-  admin: 'Панель управления архивом APOSTLES OF DEATHMARRIED.',
+  home: SITE_DESCRIPTION,
+  archive: SITE_DESCRIPTION,
+  reviews: SITE_DESCRIPTION,
+  games: SITE_DESCRIPTION,
+  community: SITE_DESCRIPTION,
+  creations: SITE_DESCRIPTION,
+  profile: SITE_DESCRIPTION,
+  admin: SITE_DESCRIPTION,
 };
 
 const FEED_TABS: readonly AppTab[] = ['reviews', 'community', 'creations'];
@@ -113,15 +116,11 @@ function MainApp() {
   useEffect(() => {
     const activeTab: AppTab = route.tab === 'admin' && !isAdminOrMod ? 'home' : route.tab;
     const nextTitle = showNotFound
-      ? `404 — APOSTLES OF DEATHMARRIED`
+      ? `404 — ${SITE_TITLE}`
       : route.profileNickname
-        ? `${route.profileNickname} — APOSTLES OF DEATHMARRIED`
+        ? `${route.profileNickname} — ${SITE_TITLE}`
         : TAB_TITLES[activeTab];
-    const nextDescription = showNotFound
-      ? TAB_DESCRIPTIONS.home
-      : route.profileNickname
-        ? `Профиль ${route.profileNickname} в фан-сообществе APOSTLES OF DEATHMARRIED.`
-        : TAB_DESCRIPTIONS[activeTab];
+    const nextDescription = showNotFound ? SITE_DESCRIPTION : TAB_DESCRIPTIONS[activeTab];
 
     document.title = nextTitle;
 

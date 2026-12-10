@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative z-10 w-full xl:pl-16 bg-[#060608]/95 border-t border-[rgba(228,231,236,0.06)] pt-10 pb-[calc(12rem+env(safe-area-inset-bottom))] xl:pb-32 text-[#636975] text-xs transition-all">
+    <footer data-nosnippet="" className="relative z-10 w-full xl:pl-16 bg-[#060608]/95 border-t border-[rgba(228,231,236,0.06)] pt-10 pb-[calc(12rem+env(safe-area-inset-bottom))] xl:pb-32 text-[#636975] text-xs transition-all">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-center gap-3.5">

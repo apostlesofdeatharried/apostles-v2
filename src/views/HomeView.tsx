@@ -412,7 +412,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           </h1>
           <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[rgba(228,231,236,0.12)] to-[rgba(228,231,236,0.05)]" />
         </div>
-        <p className="text-xs sm:text-[13px] tracking-[0.14em] text-[#7E8591] font-light">
+        <p data-nosnippet="" className="text-xs sm:text-[13px] tracking-[0.14em] text-[#7E8591] font-light">
           {lang === 'ru'
             ? 'Музыкальный архив и фан-сообщество deathmarried'
             : 'Music archive & fan community of deathmarried'}
@@ -422,7 +422,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       {/* ==================================================================== */}
       {/* BLOCK 1: UNIFIED RELEASE SHOWCASE (LARGE SQUARE COVERS + PLAY + YEAR) */}
       {/* ==================================================================== */}
-      <section aria-label={lang === 'ru' ? 'Дискография' : 'Discography'} className="space-y-5">
+      <section data-nosnippet="" aria-label={lang === 'ru' ? 'Дискография' : 'Discography'} className="space-y-5">
         <div className="flex items-center justify-between gap-3 pb-3 border-b border-[rgba(228,231,236,0.06)]">
           <div className="flex items-baseline gap-3">
             <h2 className="aod-serif-heading text-xl sm:text-2xl text-[#E4E7EC]">
@@ -544,7 +544,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       {/* BLOCK 2: «ГОРЯЧИЕ ТРЕКИ · ТОП ДНЯ» — WIDE HORIZONTAL TRACK CARDS     */}
       {/* ==================================================================== */}
       {hotTracks.length > 0 && (
-        <section aria-label={lang === 'ru' ? 'Горячие треки дня' : 'Hot tracks'} className="space-y-4">
+        <section data-nosnippet="" aria-label={lang === 'ru' ? 'Горячие треки дня' : 'Hot tracks'} className="space-y-4">
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-[rgba(228,231,236,0.06)]">
             <h2 className="aod-serif-heading text-lg sm:text-xl text-[#E4E7EC]">
               {lang === 'ru' ? 'Горячие треки · Топ дня' : 'Hot Tracks · Top of the Day'}
@@ -629,7 +629,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       {/* ==================================================================== */}
       {/* BLOCK 3: «НОВЫЕ РЕЦЕНЗИИ И ОБСУЖДЕНИЯ» (MATTE ARCHIVAL CARDS)        */}
       {/* ==================================================================== */}
-      <section aria-label={lang === 'ru' ? 'Новые рецензии и обсуждения' : 'Latest reviews'} className="space-y-5">
+      <section data-nosnippet="" aria-label={lang === 'ru' ? 'Новые рецензии и обсуждения' : 'Latest reviews'} className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[rgba(228,231,236,0.06)]">
           <h2 className="aod-serif-heading text-lg sm:text-xl text-[#E4E7EC]">
             {lang === 'ru' ? 'Новые рецензии и обсуждения' : 'New Reviews & Discussions'}
@@ -875,7 +875,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       {/* ==================================================================== */}
       {/* BLOCK 4: SPLIT — ПОДИУМ ЛИДЕРОВ (#1-#3 + #4-#6) + СТАТИСТИКА АРХИВА  */}
       {/* ==================================================================== */}
-      <section aria-label={lang === 'ru' ? 'Подиум лидеров и статистика' : 'Leaders podium and stats'}>
+      <section data-nosnippet="" aria-label={lang === 'ru' ? 'Подиум лидеров и статистика' : 'Leaders podium and stats'}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT: ПОДИУМ ЛИДЕРОВ */}
           <div className="lg:col-span-7 space-y-4">
