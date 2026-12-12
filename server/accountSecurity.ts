@@ -774,7 +774,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'play',
-    xp_reward: 15,
+    xp_reward: 10,
   },
   {
     id: 'ach_lyrics_reader',
@@ -790,7 +790,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'book-open',
-    xp_reward: 15,
+    xp_reward: 10,
   },
   {
     id: 'ach_easy_first_reply',
@@ -806,7 +806,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'message-square',
-    xp_reward: 15,
+    xp_reward: 10,
   },
   {
     id: 'ach_shadow_identity',
@@ -822,7 +822,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'feather',
-    xp_reward: 15,
+    xp_reward: 10,
   },
   {
     id: 'ach_first_blood',
@@ -838,7 +838,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'play',
-    xp_reward: 15,
+    xp_reward: 10,
   },
   {
     id: 'ach_share_card_first',
@@ -854,7 +854,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'sparkles',
-    xp_reward: 15,
+    xp_reward: 10,
   },
   {
     id: 'ach_quiz_seeker',
@@ -902,7 +902,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'music',
-    xp_reward: 20,
+    xp_reward: 15,
   },
   {
     id: 'ach_first_chronicle',
@@ -918,7 +918,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'message-square',
-    xp_reward: 20,
+    xp_reward: 15,
   },
   {
     id: 'ach_easy_avid_reader',
@@ -934,7 +934,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'book-open',
-    xp_reward: 15,
+    xp_reward: 10,
   },
   {
     id: 'ach_secret_first_code',
@@ -950,7 +950,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 1,
     icon: 'tag',
-    xp_reward: 20,
+    xp_reward: 15,
   },
   {
     id: 'ach_track_duo',
@@ -966,7 +966,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'compass',
-    xp_reward: 20,
+    xp_reward: 15,
   },
   {
     id: 'ach_dressed_in_velvet',
@@ -982,7 +982,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'sparkles',
-    xp_reward: 20,
+    xp_reward: 15,
   },
   {
     id: 'ach_coven_circle',
@@ -998,11 +998,11 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'easy',
     is_secret: 0,
     icon: 'users',
-    xp_reward: 25,
+    xp_reward: 20,
   },
 
   // =========================================================================
-  // MEDIUM ('medium') — 19 achievements (50–150 XP)
+  // MEDIUM ('medium') — 19 achievements (25–60 XP, synced with daily/weekly XP)
   // =========================================================================
   {
     id: 'ach_devoted_acolyte',
@@ -1018,7 +1018,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'calendar',
-    xp_reward: 60,
+    xp_reward: 35,
   },
   {
     id: 'ach_secret_curious_rose',
@@ -1034,7 +1034,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 1,
     icon: 'eye',
-    xp_reward: 50,
+    xp_reward: 25,
   },
   {
     id: 'ach_initiate_ritual',
@@ -1050,7 +1050,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'headphones',
-    xp_reward: 70,
+    xp_reward: 35,
   },
   {
     id: 'ach_midnight_critic',
@@ -1066,7 +1066,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'feather',
-    xp_reward: 70,
+    xp_reward: 35,
   },
   {
     id: 'ach_vinyl_hunter',
@@ -1082,7 +1082,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'disc',
-    xp_reward: 80,
+    xp_reward: 40,
   },
   {
     id: 'ach_voice_of_abyss',
@@ -1098,7 +1098,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'message-square',
-    xp_reward: 80,
+    xp_reward: 40,
   },
   {
     id: 'ach_gothic_artisan',
@@ -1114,7 +1114,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'sparkles',
-    xp_reward: 85,
+    xp_reward: 45,
   },
   {
     id: 'ach_discography_listener',
@@ -1130,7 +1130,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'disc',
-    xp_reward: 90,
+    xp_reward: 35,
   },
   {
     id: 'ach_all_games_explorer',
@@ -1146,7 +1146,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'compass',
-    xp_reward: 90,
+    xp_reward: 40,
   },
   {
     id: 'ach_lyrics_hunter',
@@ -1162,7 +1162,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'feather',
-    xp_reward: 95,
+    xp_reward: 45,
   },
   {
     id: 'ach_reverse_decoder',
@@ -1178,7 +1178,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'headphones',
-    xp_reward: 100,
+    xp_reward: 45,
   },
   {
     id: 'ach_speed_runner',
@@ -1194,7 +1194,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'zap',
-    xp_reward: 100,
+    xp_reward: 45,
   },
   {
     id: 'ach_lore_scholar',
@@ -1210,7 +1210,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'award',
-    xp_reward: 110,
+    xp_reward: 50,
   },
   {
     id: 'ach_relic_hoarder',
@@ -1226,7 +1226,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'gem',
-    xp_reward: 100,
+    xp_reward: 45,
   },
   {
     id: 'ach_win_streak_5',
@@ -1242,7 +1242,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'flame',
-    xp_reward: 120,
+    xp_reward: 55,
   },
   {
     id: 'ach_cathedral_historian',
@@ -1258,7 +1258,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'compass',
-    xp_reward: 110,
+    xp_reward: 50,
   },
   {
     id: 'ach_eternal_vigil',
@@ -1274,7 +1274,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'shield',
-    xp_reward: 125,
+    xp_reward: 55,
   },
   {
     id: 'ach_dark_apostle',
@@ -1290,7 +1290,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'trophy',
-    xp_reward: 130,
+    xp_reward: 50,
   },
   {
     id: 'ach_all_games_winner',
@@ -1306,11 +1306,11 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'medium',
     is_secret: 0,
     icon: 'crown',
-    xp_reward: 150,
+    xp_reward: 60,
   },
 
   // =========================================================================
-  // HARD ('hard') — 17 achievements (250–800 XP)
+  // HARD ('hard') — Balanced economy (30–60 XP secrets, 75–150 XP hard, 170–240 XP ultra-hard)
   // =========================================================================
   {
     id: 'ach_hard_community_reader',
@@ -1326,7 +1326,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'book-open',
-    xp_reward: 300,
+    xp_reward: 80,
   },
   {
     id: 'ach_secret_midnight_visitor',
@@ -1342,7 +1342,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 1,
     icon: 'moon',
-    xp_reward: 250,
+    xp_reward: 35,
   },
   {
     id: 'ach_phantom_ear',
@@ -1358,7 +1358,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'headphones',
-    xp_reward: 350,
+    xp_reward: 100,
   },
   {
     id: 'ach_secret_flawless_quiz',
@@ -1374,7 +1374,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 1,
     icon: 'crown',
-    xp_reward: 350,
+    xp_reward: 100,
   },
   {
     id: 'ach_ritual_master',
@@ -1390,7 +1390,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'zap',
-    xp_reward: 350,
+    xp_reward: 95,
   },
   {
     id: 'ach_creation_idol',
@@ -1406,7 +1406,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'sparkles',
-    xp_reward: 380,
+    xp_reward: 110,
   },
   {
     id: 'ach_secret_on_repeat',
@@ -1422,7 +1422,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 1,
     icon: 'disc',
-    xp_reward: 350,
+    xp_reward: 80,
   },
   {
     id: 'ach_obsidian_oracle',
@@ -1438,7 +1438,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'eye',
-    xp_reward: 420,
+    xp_reward: 120,
   },
   {
     id: 'ach_midnight_devotion',
@@ -1454,7 +1454,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'flame',
-    xp_reward: 450,
+    xp_reward: 120,
   },
   {
     id: 'ach_archive_completionist',
@@ -1470,7 +1470,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'music',
-    xp_reward: 450,
+    xp_reward: 75,
   },
   {
     id: 'ach_win_streak_10',
@@ -1486,7 +1486,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'trophy',
-    xp_reward: 500,
+    xp_reward: 130,
   },
   {
     id: 'ach_archon_of_sound',
@@ -1502,7 +1502,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'star',
-    xp_reward: 500,
+    xp_reward: 120,
   },
   {
     id: 'ach_gothic_treasury',
@@ -1518,7 +1518,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'layers',
-    xp_reward: 500,
+    xp_reward: 120,
   },
   {
     id: 'ach_meta_collector_20',
@@ -1534,7 +1534,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'shield',
-    xp_reward: 500,
+    xp_reward: 125,
   },
   {
     id: 'ach_grand_champion',
@@ -1550,7 +1550,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'trophy',
-    xp_reward: 600,
+    xp_reward: 140,
   },
   {
     id: 'ach_immortal_flame',
@@ -1566,7 +1566,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'crown',
-    xp_reward: 700,
+    xp_reward: 150,
   },
   {
     id: 'ach_meta_legend_35',
@@ -1582,7 +1582,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'crown',
-    xp_reward: 800,
+    xp_reward: 200,
   },
 
   // =========================================================================
@@ -1602,7 +1602,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'headphones',
-    xp_reward: 280,
+    xp_reward: 80,
   },
   {
     id: 'ach_listen_25h',
@@ -1618,7 +1618,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'disc',
-    xp_reward: 500,
+    xp_reward: 140,
   },
   {
     id: 'ach_listen_100h',
@@ -1634,7 +1634,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'crown',
-    xp_reward: 800,
+    xp_reward: 240,
   },
   {
     id: 'ach_streak_14',
@@ -1650,7 +1650,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'flame',
-    xp_reward: 320,
+    xp_reward: 85,
   },
   {
     id: 'ach_streak_60',
@@ -1666,7 +1666,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'crown',
-    xp_reward: 800,
+    xp_reward: 200,
   },
   {
     id: 'ach_critic_10_reviews',
@@ -1682,7 +1682,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'feather',
-    xp_reward: 380,
+    xp_reward: 110,
   },
   {
     id: 'ach_critic_25_reviews',
@@ -1698,7 +1698,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'award',
-    xp_reward: 650,
+    xp_reward: 190,
   },
   {
     id: 'ach_viral_review_15',
@@ -1714,7 +1714,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'sparkles',
-    xp_reward: 400,
+    xp_reward: 110,
   },
   {
     id: 'ach_win_streak_15',
@@ -1730,7 +1730,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'trophy',
-    xp_reward: 650,
+    xp_reward: 170,
   },
   {
     id: 'ach_quests_daily_30',
@@ -1746,7 +1746,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'compass',
-    xp_reward: 360,
+    xp_reward: 100,
   },
   {
     id: 'ach_quests_weekly_10',
@@ -1762,7 +1762,75 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 0,
     icon: 'shield',
-    xp_reward: 550,
+    xp_reward: 150,
+  },
+
+  // =========================================================================
+  // NEW ULTRA-HARD ACHIEVEMENTS (Long-term mastery, strictly within XP economy)
+  // =========================================================================
+  {
+    id: 'ach_streak_90',
+    slug: 'streak_90',
+    title_ru: 'Девяносто ночей',
+    title_en: 'Ninety Nights',
+    desc_ru: 'Удерживайте ежедневную серию активности 90 дней подряд по МСК без пропусков',
+    desc_en: 'Maintain an unbroken 90-day daily streak (MSK)',
+    condition_ru: 'Серия 90 дней подряд',
+    condition_en: '90-day daily streak',
+    category: 'consistency',
+    rarity: 'legendary',
+    difficulty_tier: 'hard',
+    is_secret: 0,
+    icon: 'flame',
+    xp_reward: 240,
+  },
+  {
+    id: 'ach_game_wins_100',
+    slug: 'game_wins_100',
+    title_ru: 'Сотня побед',
+    title_en: 'Hundred Wins',
+    desc_ru: 'Одержите 100 побед в ежедневных играх архива',
+    desc_en: 'Win 100 rounds across daily archive games',
+    condition_ru: '100 побед в играх архива',
+    condition_en: '100 archive game wins',
+    category: 'music',
+    rarity: 'legendary',
+    difficulty_tier: 'hard',
+    is_secret: 0,
+    icon: 'trophy',
+    xp_reward: 190,
+  },
+  {
+    id: 'ach_all_modes_10',
+    slug: 'all_modes_10',
+    title_ru: 'Полный круг',
+    title_en: 'Full Circle',
+    desc_ru: 'Одержите не меньше 10 побед в каждом из 5 игровых режимов архива',
+    desc_en: 'Win at least 10 rounds in each of all 5 archive game modes',
+    condition_ru: 'По 10 побед в каждой из 5 игр',
+    condition_en: '10 wins in all 5 game modes',
+    category: 'music',
+    rarity: 'legendary',
+    difficulty_tier: 'hard',
+    is_secret: 0,
+    icon: 'crown',
+    xp_reward: 210,
+  },
+  {
+    id: 'ach_quiz_perfect_15',
+    slug: 'quiz_perfect_15',
+    title_ru: 'Без единой помарки',
+    title_en: 'Zero Mistakes',
+    desc_ru: 'Пройдите ежедневную викторину на 100% пятнадцать раз',
+    desc_en: 'Complete Daily Quiz with a perfect 100% score 15 times',
+    condition_ru: '15 идеальных прохождений викторины',
+    condition_en: '15 perfect Daily Quiz runs',
+    category: 'quiz',
+    rarity: 'legendary',
+    difficulty_tier: 'hard',
+    is_secret: 0,
+    icon: 'award',
+    xp_reward: 180,
   },
 
   // =========================================================================
@@ -1782,7 +1850,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 1,
     icon: 'moon',
-    xp_reward: 300,
+    xp_reward: 45,
   },
   {
     id: 'ach_secret_full_album_ritual',
@@ -1798,7 +1866,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 1,
     icon: 'disc',
-    xp_reward: 450,
+    xp_reward: 110,
   },
   {
     id: 'ach_secret_absolute_ninety',
@@ -1814,7 +1882,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 1,
     icon: 'gem',
-    xp_reward: 300,
+    xp_reward: 55,
   },
   {
     id: 'ach_secret_velvet_cipher',
@@ -1830,7 +1898,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 1,
     icon: 'eye',
-    xp_reward: 260,
+    xp_reward: 30,
   },
   {
     id: 'ach_secret_nocturnal_critic',
@@ -1846,7 +1914,7 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = [
     difficulty_tier: 'hard',
     is_secret: 1,
     icon: 'feather',
-    xp_reward: 280,
+    xp_reward: 55,
   },
 ] as const;
 
@@ -2012,6 +2080,12 @@ export function evaluateAchievementSlugs(m: AchievementMetrics): string[] {
   if (bestGameWinStreak >= 15) regularSlugs.push('win_streak_15');
   if (completedDailyQuests >= 30) regularSlugs.push('quests_daily_30');
   if (completedWeeklyQuests >= 10) regularSlugs.push('quests_weekly_10');
+
+  // New Ultra-Hard Long-Term Milestones
+  if (m.dailyStreak >= 90) regularSlugs.push('streak_90');
+  if (totalGameWins >= 100) regularSlugs.push('game_wins_100');
+  if (minWinsAll5 >= 10) regularSlugs.push('all_modes_10');
+  if (m.quizPerfectRuns >= 15) regularSlugs.push('quiz_perfect_15');
 
   // Stage 4 Genuinely Secret Achievements
   if (m.listenedWitchingHourMsk) regularSlugs.push('secret_witching_hour');
@@ -2192,6 +2266,19 @@ export function getAchievementProgress(
       return clamp(Number(m.completedDailyQuestsCount || 0), 30);
     case 'quests_weekly_10':
       return clamp(Number(m.completedWeeklyQuestsCount || 0), 10);
+
+    // Ultra-Hard Long-Term Milestones
+    case 'streak_90':
+      return clamp(m.dailyStreak, 90);
+    case 'game_wins_100':
+      return clamp(Number(m.totalGameWins || 0), 100);
+    case 'all_modes_10': {
+      const modeWins = getAllModeWinCounts(m);
+      const sumProgress = modeWins.reduce((acc, val) => acc + Math.min(10, val), 0);
+      return clamp(sumProgress, 50);
+    }
+    case 'quiz_perfect_15':
+      return clamp(m.quizPerfectRuns, 15);
 
     // Stage 4 Secret
     case 'secret_witching_hour':

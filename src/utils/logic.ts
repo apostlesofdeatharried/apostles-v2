@@ -10,7 +10,7 @@ export interface LevelProgress {
   progressPercent: number;
 }
 
-export const DAILY_GAME_XP_CAP = 140;
+export const DAILY_GAME_XP_CAP = 300;
 export const DAILY_SOCIAL_XP_CAP = 25;
 export const DAILY_LISTEN_XP_CAP = 60;
 export const DAILY_LISTEN_MAX_SECONDS = 3600;
@@ -739,21 +739,125 @@ export function fisherYatesShuffle<T>(items: readonly T[], rng: () => number = M
   return copy;
 }
 
+const LYRIC_ADLIB_TOKENS = new Set([
+  'а', 'о', 'у', 'э', 'е', 'эй', 'ой', 'ох', 'ах', 'эх', 'ух', 'ха', 'хе', 'хи', 'хо',
+  'ага', 'угу', 'воу', 'вау', 'пау', 'скр', 'скрр', 'брр', 'да', 'ну', 'эйй', 'оу', 'ее',
+  'uh', 'ah', 'oh', 'oo', 'ooh', 'aah', 'yeah', 'yea', 'yuh', 'ay', 'ayy', 'aye', 'hey',
+  'woah', 'whoa', 'ha', 'huh', 'skrrt', 'brr', 'nah', 'la', 'na', 'mmm', 'hm', 'hmm',
+  'yo', 'ye', 'ya', 'wo', 'woo', 'pow', 'yah', 'yeh', 'uhh', 'ahh', 'ohh',
+]);
+
+function isVocalizationToken(token: string): boolean {
+  const lower = token.toLowerCase();
+  if (LYRIC_ADLIB_TOKENS.has(lower)) return true;
+  // Repeated-vowel/syllable adlibs like "а-а-а", "о-о", "ха-ха", "у-у-у", "la-la-la"
+  if (/^([a-zа-яё]{1,2})(?:-\1)+$/i.test(lower)) return true;
+  // Stretched single vowel/consonant like "аааа", "оооо", "ууу"
+  if (/^([a-zа-яё])\1{2,}$/i.test(lower)) return true;
+  return false;
+}
+
+function classifyLyricSectionHeader(raw: string): 'primary' | 'secondary' | 'skip' | null {
+  const trimmed = raw.trim();
+  const bracketMatch = trimmed.match(/^\[([^\]]+)\]$/);
+  const parenMatch = trimmed.match(/^\(([^)]+)\)$/);
+  const label = bracketMatch
+    ? bracketMatch[1].trim()
+    : parenMatch
+      ? parenMatch[1].trim()
+      : trimmed.replace(/:$/, '').trim();
+
+  if (!label) return null;
+  const isTagged = Boolean(bracketMatch) || /^(?:куплет|припев|бридж|интро|аутро|предприпев|постприпев|скит|интерлюдия|бэк|verse|chorus|bridge|intro|outro|hook|pre-chorus|post-chorus|skit|interlude|ad-?libs?|instrumental)\b/i.test(label);
+  if (!isTagged) return null;
+  // Don't treat a long normal lyric line starting with a keyword as a header unless bracketed or short
+  if (!bracketMatch && label.length > 32) return null;
+
+  if (/\b(?:интро|аутро|скит|интерлюдия|бэк|вокализ|инструментал|intro|outro|skit|interlude|ad-?libs?|backing|instrumental)\b/i.test(label)) {
+    return 'skip';
+  }
+  if (/\b(?:куплет\s*1|куплет|припев|предприпев|verse\s*1|verse|chorus|hook|pre-chorus)\b/i.test(label)) {
+    // Verse 2/3+ are still good, keep Verse 1 / main Verse / Chorus as primary
+    if (/\b(?:куплет|verse)\s*[2-9]\b/i.test(label)) {
+      return 'secondary';
+    }
+    return 'primary';
+  }
+  if (/\b(?:бридж|постприпев|финал|bridge|post-chorus|refrain)\b/i.test(label)) {
+    return 'secondary';
+  }
+  return bracketMatch ? 'secondary' : null;
+}
+
+function cleanAndValidateMainLyricLine(raw: string): string | null {
+  let line = raw
+    .replace(/^\[[^\]]+\]\s*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!line) return null;
+
+  // Reject lines that are entirely in parentheses, brackets, or curly braces (backing vocals / adlibs)
+  if (/^[\(\[\{].*[\)\]\}]$/.test(line)) return null;
+  if (/^\[.*\]$/.test(line)) return null;
+  if (/^\(?\s*(?:куплет|припев|бридж|интро|аутро|предприпев|постприпев|скит|verse|chorus|bridge|intro|outro|hook|pre-chorus|post-chorus|skit|ad-?libs?)\b/i.test(line)) {
+    return null;
+  }
+
+  // Strip short inline parenthetical adlibs like "(Uh)", "(Ха)", "(О-о)", "(Дым)"
+  line = line
+    .replace(/\(([^()]{1,18})\)/g, (full, inner: string) => {
+      const words = inner.match(/[a-zA-Zа-яА-ЯёЁ]+(?:-[a-zA-Zа-яА-ЯёЁ]+)*/g) || [];
+      if (words.length === 0 || words.length <= 2) {
+        return '';
+      }
+      return full;
+    })
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s,.;:—–-]+|[\s,;—–-]+$/g, '')
+    .trim();
+
+  if (line.length < 12 || line.length > 160) return null;
+
+  const letterCount = (line.match(/[a-zA-Zа-яА-ЯёЁ]/g) || []).length;
+  if (letterCount < 10) return null;
+
+  const tokens = line.match(/[a-zA-Zа-яА-ЯёЁ]+(?:-[a-zA-Zа-яА-ЯёЁ]+)*/g) || [];
+  if (tokens.length < 3) return null;
+
+  const meaningfulTokens: string[] = [];
+  let adlibCount = 0;
+  for (const tok of tokens) {
+    if (isVocalizationToken(tok)) {
+      adlibCount++;
+    } else {
+      meaningfulTokens.push(tok.toLowerCase());
+    }
+  }
+
+  // Reject lines dominated by adlibs / backing exclamations / repetitions
+  if (meaningfulTokens.length < 2) return null;
+  if (adlibCount / tokens.length >= 0.5) return null;
+  const uniqueMeaningful = new Set(meaningfulTokens);
+  if (uniqueMeaningful.size < 2) return null;
+
+  return line;
+}
+
 /**
  * Cleans track lyrics and extracts consecutive meaningful (prompt -> nextLine) pairs
  * for the "Угадай строчку" mini-game.
+ * Filters out backing vocals, adlibs, parenthetical shout-outs, repetitions, and intro/outro filler,
+ * prioritizing main verse/chorus lines without crossing stanza or section boundaries.
  */
 export function extractLyricPairs(lyrics: string | null | undefined): Array<{ prompt: string; answer: string }> {
   if (!lyrics || typeof lyrics !== 'string') return [];
 
-  let rawLines = lyrics
-    .replace(/\r\n/g, '\n')
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean);
+  const normalizedText = lyrics.replace(/\r\n/g, '\n');
+  let rawLines = normalizedText.split('\n').map((l) => l.trim());
 
   // Also support compact slash-separated lyrics (e.g. "line 1 / line 2")
-  if (rawLines.length < 2 && lyrics.includes('/')) {
+  const nonEmptyCount = rawLines.filter(Boolean).length;
+  if (nonEmptyCount < 2 && lyrics.includes('/')) {
     rawLines = lyrics
       .split(/\s*\/\s*/)
       .map((l) => l.trim())
@@ -776,40 +880,60 @@ export function extractLyricPairs(lyrics: string | null | undefined): Array<{ pr
     rawLines = expanded;
   }
 
-  const meaningful = rawLines
-    .map((line) =>
-      line
-        .replace(/^\[[^\]]+\]\s*/g, '')
-        .replace(/\s+/g, ' ')
-        .trim()
-    )
-    .filter((line) => {
-      if (line.length < 5 || line.length > 160) return false;
-      if (/^\[.*\]$/.test(line)) return false;
-      if (/^\(?\s*(?:куплет|припев|бридж|интро|аутро|verse|chorus|bridge|intro|outro|hook|pre-chorus)\b/i.test(line)) {
-        return false;
-      }
-      // Require at least 2 letter characters
-      const letterCount = (line.match(/[a-zA-Zа-яА-ЯёЁ]/g) || []).length;
-      return letterCount >= 4;
-    });
-
-  const pairs: Array<{ prompt: string; answer: string }> = [];
+  type Bucket = 'primary' | 'secondary' | 'skip';
+  const buckets: Record<Bucket, Array<{ prompt: string; answer: string }>> = {
+    primary: [],
+    secondary: [],
+    skip: [],
+  };
   const seen = new Set<string>();
 
-  for (let i = 0; i < meaningful.length - 1; i++) {
-    const prompt = meaningful[i];
-    const answer = meaningful[i + 1];
-    const normPrompt = prompt.toLowerCase();
-    const normAnswer = answer.toLowerCase();
-    if (normPrompt === normAnswer) continue;
-    const key = `${normPrompt}||${normAnswer}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    pairs.push({ prompt, answer });
-  }
+  let currentBucket: Bucket = 'primary';
+  let currentStanza: string[] = [];
 
-  return pairs;
+  const flushStanza = () => {
+    for (let i = 0; i < currentStanza.length - 1; i++) {
+      const prompt = currentStanza[i];
+      const answer = currentStanza[i + 1];
+      const normPrompt = prompt.toLowerCase();
+      const normAnswer = answer.toLowerCase();
+      if (normPrompt === normAnswer) continue;
+      const key = `${normPrompt}||${normAnswer}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      buckets[currentBucket].push({ prompt, answer });
+    }
+    currentStanza = [];
+  };
+
+  for (const raw of rawLines) {
+    if (!raw) {
+      flushStanza();
+      continue;
+    }
+    const headerBucket = classifyLyricSectionHeader(raw);
+    if (headerBucket) {
+      flushStanza();
+      currentBucket = headerBucket;
+      continue;
+    }
+    const cleaned = cleanAndValidateMainLyricLine(raw);
+    if (cleaned) {
+      currentStanza.push(cleaned);
+    } else {
+      // Break stanza continuity on skipped adlib/backing lines so non-adjacent lines aren't falsely paired
+      flushStanza();
+    }
+  }
+  flushStanza();
+
+  if (buckets.primary.length > 0) {
+    return buckets.primary;
+  }
+  if (buckets.secondary.length > 0) {
+    return buckets.secondary;
+  }
+  return buckets.skip;
 }
 
 /**

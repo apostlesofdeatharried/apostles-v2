@@ -188,7 +188,36 @@ interface ShieldMetaEntry {
 }
 
 const TITLE_META: Record<string, ShieldMetaEntry> = {
-  // Common (100–250 XP) — ultra-clean minimalist hairline, zero noise
+  // New active shields (clean archive/gothic naming)
+  shield_tishina: {
+    labelRu: 'тишина',
+    labelEn: 'silence',
+    tier: 'common',
+    styleClass: 'bg-white/[0.025] border-white/[0.11] text-[#9e978d]',
+  },
+  shield_nocturn: {
+    labelRu: 'ноктюрн',
+    labelEn: 'nocturne',
+    tier: 'legendary',
+    styleClass:
+      'bg-gradient-to-r from-[#231a0d] via-[#1a140e] to-[#241b0e] border-[#b89242]/85 text-[#f3daa2] shadow-[0_0_14px_rgba(184,146,66,0.2)]',
+  },
+  shield_kanon: {
+    labelRu: 'канон',
+    labelEn: 'canon',
+    tier: 'legendary',
+    styleClass:
+      'bg-gradient-to-r from-[#1e1b18] via-[#2a2112] to-[#1c1a20] border-[#d6b267]/90 text-[#f9e7be] shadow-[0_0_16px_rgba(214,178,103,0.26)]',
+  },
+  shield_chernaya_roza: {
+    labelRu: 'чёрная роза',
+    labelEn: 'black rose',
+    tier: 'legendary',
+    styleClass:
+      'bg-gradient-to-r from-[#2b0d19] via-[#25180d] to-[#1e1026] border-[#d49a6a]/90 text-[#fce6d0] shadow-[0_0_18px_rgba(201,91,132,0.28)]',
+  },
+
+  // Common (100–250 XP) — ultra-clean minimalist hairline, zero noise (legacy shield_novichok preserved for owners)
   shield_novichok: {
     labelRu: 'новичок',
     labelEn: 'novichok',
@@ -358,13 +387,13 @@ export function renderEquippedBadge(
   const Icon = meta.icon;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded border font-mono tracking-wider shrink-0 ${
+      className={`inline-flex items-center gap-1 rounded border font-mono tracking-wider shrink-0 max-w-full min-w-0 ${
         compact ? 'text-[9px] px-1.5 py-0.5' : 'text-[10px] px-2 py-0.5'
       } ${meta.pillClass}`}
       title={lang === 'ru' ? meta.labelRu : meta.labelEn}
     >
       <Icon className={compact ? 'w-2.5 h-2.5 shrink-0' : 'w-3 h-3 shrink-0'} />
-      <span>{lang === 'ru' ? meta.labelRu : meta.labelEn}</span>
+      <span className="truncate">{lang === 'ru' ? meta.labelRu : meta.labelEn}</span>
     </span>
   );
 }
@@ -393,7 +422,7 @@ export function renderEquippedTitle(
     const label = lang === 'ru' ? custom.ru : custom.en;
     return (
       <span
-        className={`inline-flex items-center gap-1.5 rounded-[5px] border font-mono tracking-[0.06em] leading-none shrink-0 select-none font-medium ${
+        className={`inline-flex items-center gap-1.5 rounded-[5px] border font-mono tracking-[0.06em] leading-none shrink-0 max-w-full min-w-0 select-none font-medium ${
           compact ? 'text-[10px] px-1.5 py-[3px]' : 'text-[11px] px-2 py-[4px]'
         }`}
         style={{
@@ -405,7 +434,7 @@ export function renderEquippedTitle(
         title={label}
       >
         <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-current opacity-85 shrink-0" />
-        <span>{label}</span>
+        <span className="truncate">{label}</span>
       </span>
     );
   }
@@ -416,7 +445,7 @@ export function renderEquippedTitle(
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[5px] border font-mono tracking-[0.06em] leading-none shrink-0 select-none ${
+      className={`inline-flex items-center gap-1.5 rounded-[5px] border font-mono tracking-[0.06em] leading-none shrink-0 max-w-full min-w-0 select-none ${
         compact ? 'text-[10px] px-1.5 py-[3px]' : 'text-[11px] px-2 py-[4px]'
       } ${tier === 'legendary' ? 'font-medium' : 'font-normal'} ${styleClass}`}
       title={label}
@@ -427,7 +456,7 @@ export function renderEquippedTitle(
       {tier === 'epic' && (
         <span aria-hidden="true" className="w-1 h-1 rounded-full bg-current opacity-80 shrink-0" />
       )}
-      <span>{label}</span>
+      <span className="truncate">{label}</span>
     </span>
   );
 }

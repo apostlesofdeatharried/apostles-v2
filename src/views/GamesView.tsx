@@ -237,18 +237,18 @@ function saveGuestAttempt<T>(key: string, challengeDate: string, selected: strin
 function getDifficultyBadge(difficulty?: number) {
   if (difficulty === 3) {
     return {
-      label: 'Сложный · 25 XP',
+      label: 'Сложный · 6 XP',
       className: 'text-[#E6E8EE] border-[#8B1E24]/60 bg-[#8B1E24]/25',
     };
   }
   if (difficulty === 2) {
     return {
-      label: 'Средний · 15 XP',
+      label: 'Средний · 5 XP',
       className: 'text-[#E6E8EE] border-white/[0.2] bg-white/[0.08]',
     };
   }
   return {
-    label: 'Лёгкий · 10 XP',
+    label: 'Лёгкий · 4 XP',
     className: 'text-[#B4B9C4] border-white/[0.1] bg-white/[0.03]',
   };
 }
@@ -1138,6 +1138,15 @@ export const GamesView: React.FC = () => {
       stopSnippetPlayback(true);
       return;
     }
+
+    // Pause official archive player & clear Media Session so mini-game snippets never appear in lock screen controls
+    try {
+      window.dispatchEvent(new CustomEvent('aod-minigame-audio-start'));
+      if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+        navigator.mediaSession.metadata = null;
+        navigator.mediaSession.playbackState = 'none';
+      }
+    } catch {}
 
     let audio = snippetAudioRef.current;
     const rawTarget = guessRound.audio_url;

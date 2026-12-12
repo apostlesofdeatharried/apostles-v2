@@ -607,6 +607,29 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const clearPlaybackError = useCallback(() => setPlaybackError(null), []);
 
+  const clearMediaSession = useCallback(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = null;
+      navigator.mediaSession.playbackState = 'none';
+      const actions: MediaSessionAction[] = [
+        'play',
+        'pause',
+        'previoustrack',
+        'nexttrack',
+        'seekto',
+        'seekbackward',
+        'seekforward',
+        'stop',
+      ];
+      for (const action of actions) {
+        try {
+          navigator.mediaSession.setActionHandler(action, null);
+        } catch {}
+      }
+    } catch {}
+  }, []);
+
   const hidePlayer = useCallback(() => {
     wantPlayRef.current = false;
     if (audioRef.current) {
@@ -616,7 +639,130 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setIsLoadingAudio(false);
     setPlaybackError(null);
     setIsVisible(false);
-  }, []);
+    clearMediaSession();
+  }, [clearMediaSession]);
+
+  // Pause official archive player & clear lock-screen Media Session whenever any mini-game starts audio
+  useEffect(() => {
+    const onMiniGameAudioStart = () => {
+      wantPlayRef.current = false;
+      if (audioRef.current && !audioRef.current.paused) {
+        try {
+          audioRef.current.pause();
+        } catch {}
+      }
+      setIsPlaying(false);
+      clearMediaSession();
+    };
+    window.addEventListener('aod-minigame-audio-start', onMiniGameAudioStart);
+    return () => window.removeEventListener('aod-minigame-audio-start', onMiniGameAudioStart);
+  }, [clearMediaSession]);
+
+  // Official Archive Media Session API (iOS Lock Screen & Android Notification Controls)
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    if (!currentTrack || !isVisible) {
+      clearMediaSession();
+      return;
+    }
+
+    const resolveAbsoluteArtwork = (rawUrl?: string | null): string => {
+      const preferred = rawUrl ? resolvePreferredMediaUrl(rawUrl) : '/apple-touch-icon.png';
+      try {
+        return new URL(preferred, window.location.origin).href;
+      } catch {
+        return `${window.location.origin}/apple-touch-icon.png`;
+      }
+    };
+
+    try {
+      if (typeof MediaMetadata !== 'undefined') {
+        const coverSrc = resolveAbsoluteArtwork(currentTrack.cover_url);
+        const fallbackSrc = resolveAbsoluteArtwork('/apple-touch-icon.png');
+        const artwork: MediaImage[] = [
+          { src: coverSrc, sizes: '512x512' },
+          { src: coverSrc, sizes: '256x256' },
+        ];
+        if (coverSrc !== fallbackSrc) {
+          artwork.push({ src: fallbackSrc, sizes: '180x180', type: 'image/png' });
+        }
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: currentTrack.title || 'Untitled',
+          artist: 'deathmarried',
+          album: currentTrack.album_title || 'Apostles of deathmarried',
+          artwork,
+        });
+      }
+      navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+    } catch {}
+
+    const syncPositionState = () => {
+      const audio = audioRef.current;
+      if (!audio || typeof navigator.mediaSession.setPositionState !== 'function') return;
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : durationRef.current;
+      const pos = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+      if (!Number.isFinite(dur) || dur <= 0) return;
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: dur,
+          playbackRate: Number.isFinite(audio.playbackRate) && audio.playbackRate > 0 ? audio.playbackRate : 1,
+          position: Math.max(0, Math.min(dur, pos)),
+        });
+      } catch {}
+    };
+
+    const setSafeHandler = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
+      try {
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch {}
+    };
+
+    setSafeHandler('play', () => {
+      if (audioRef.current?.paused) {
+        togglePlay();
+      }
+    });
+    setSafeHandler('pause', () => {
+      if (audioRef.current && !audioRef.current.paused) {
+        togglePlay();
+      }
+    });
+    setSafeHandler('previoustrack', () => prevTrack());
+    setSafeHandler('nexttrack', () => nextTrack());
+    setSafeHandler('seekto', (details) => {
+      if (typeof details.seekTime === 'number' && Number.isFinite(details.seekTime)) {
+        seek(details.seekTime);
+        syncPositionState();
+      }
+    });
+    setSafeHandler('seekbackward', (details) => {
+      const offset = typeof details.seekOffset === 'number' ? details.seekOffset : 10;
+      const curr = audioRef.current?.currentTime || 0;
+      seek(Math.max(0, curr - offset));
+      syncPositionState();
+    });
+    setSafeHandler('seekforward', (details) => {
+      const offset = typeof details.seekOffset === 'number' ? details.seekOffset : 10;
+      const curr = audioRef.current?.currentTime || 0;
+      seek(curr + offset);
+      syncPositionState();
+    });
+    setSafeHandler('stop', () => hidePlayer());
+
+    syncPositionState();
+    const audio = audioRef.current;
+    audio?.addEventListener('loadedmetadata', syncPositionState);
+    audio?.addEventListener('playing', syncPositionState);
+    audio?.addEventListener('pause', syncPositionState);
+    audio?.addEventListener('seeked', syncPositionState);
+
+    return () => {
+      audio?.removeEventListener('loadedmetadata', syncPositionState);
+      audio?.removeEventListener('playing', syncPositionState);
+      audio?.removeEventListener('pause', syncPositionState);
+      audio?.removeEventListener('seeked', syncPositionState);
+    };
+  }, [currentTrack, isVisible, isPlaying, togglePlay, prevTrack, nextTrack, seek, hidePlayer, clearMediaSession]);
 
   const contextValue = useMemo(
     () => ({

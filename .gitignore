@@ -9,7 +9,9 @@ coverage/
 *.log
 .env*
 !.env.example
-data/*.db-wal
-data/*.db-shm
-!data/apostles.db
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+data/*.db
 

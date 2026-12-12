@@ -3894,13 +3894,15 @@ app.post('/api/games/quiz/submit', async (req: AuthRequest, res: Response) => {
     };
   });
 
-  // Difficulty-based Quiz XP: easy (1) = 10 XP, medium (2) = 15 XP, hard (3) = 25 XP
-  const { baseScore, speedBonus, totalXp: rawBaseXp } = calculateQuizScoreByDifficulty(
+  // Difficulty-based Quiz XP: easy (1) = 4 XP, medium (2) = 5 XP, hard (3) = 6 XP
+  // Minimum 5 XP participation reward when a quiz round is completed (consistent with all other games).
+  const { baseScore, speedBonus, totalXp: computedQuizXp } = calculateQuizScoreByDifficulty(
     dailyQuestions.map((q, idx) => ({
       isCorrect: results[idx].is_correct,
       difficulty: q.difficulty,
     }))
   );
+  const rawBaseXp = total > 0 && computedQuizXp <= 0 ? 5 : computedQuizXp;
 
   const todayMoscowDate = getMoscowDateString();
   let totalXp = rawBaseXp;
@@ -4329,6 +4331,7 @@ app.post('/api/games/guess-lyrics/verify', async (req: AuthRequest, res: Respons
   let streakBonusXp = 0;
   let streakBonusPercent = 0;
   let nextStreak = 0;
+  let dailyGameCapReached = false;
   let newlyUnlockedAchievements: UnlockedAchievementInfo[] = [];
 
   if (user) {
@@ -4365,6 +4368,7 @@ app.post('/api/games/guess-lyrics/verify', async (req: AuthRequest, res: Respons
       streakBonusXp = saved.streakBonusXp;
       streakBonusPercent = saved.streakBonusPercent;
       nextStreak = saved.nextStreak;
+      dailyGameCapReached = Boolean(saved.dailyGameCapReached);
       newlyUnlockedAchievements = saved.newlyUnlockedAchievements;
     } catch (err: any) {
       if (String(err?.message || '').includes('UNIQUE')) {
@@ -4394,6 +4398,7 @@ app.post('/api/games/guess-lyrics/verify', async (req: AuthRequest, res: Respons
     streak_bonus_percent: streakBonusPercent,
     daily_streak: nextStreak,
     xp_earned: xpEarned,
+    daily_game_xp_cap_reached: dailyGameCapReached,
     track: trackInfo,
     challenge_date: cycleId,
     next_reset_at: nextResetAt,
@@ -4551,6 +4556,7 @@ app.post('/api/games/reverse-track/verify', async (req: AuthRequest, res: Respon
   let streakBonusXp = 0;
   let streakBonusPercent = 0;
   let nextStreak = 0;
+  let dailyGameCapReached = false;
   let newlyUnlockedAchievements: UnlockedAchievementInfo[] = [];
 
   if (user) {
@@ -4582,6 +4588,7 @@ app.post('/api/games/reverse-track/verify', async (req: AuthRequest, res: Respon
       streakBonusXp = saved.streakBonusXp;
       streakBonusPercent = saved.streakBonusPercent;
       nextStreak = saved.nextStreak;
+      dailyGameCapReached = Boolean(saved.dailyGameCapReached);
       newlyUnlockedAchievements = saved.newlyUnlockedAchievements;
     } catch (err: any) {
       if (String(err?.message || '').includes('UNIQUE')) {
@@ -4610,6 +4617,7 @@ app.post('/api/games/reverse-track/verify', async (req: AuthRequest, res: Respon
     streak_bonus_percent: streakBonusPercent,
     daily_streak: nextStreak,
     xp_earned: xpEarned,
+    daily_game_xp_cap_reached: dailyGameCapReached,
     track: trackInfo,
     challenge_date: cycleId,
     next_reset_at: nextResetAt,
@@ -4772,6 +4780,7 @@ app.post('/api/games/speed-track/verify', async (req: AuthRequest, res: Response
   let streakBonusXp = 0;
   let streakBonusPercent = 0;
   let nextStreak = 0;
+  let dailyGameCapReached = false;
   let newlyUnlockedAchievements: UnlockedAchievementInfo[] = [];
 
   if (user) {
@@ -4803,6 +4812,7 @@ app.post('/api/games/speed-track/verify', async (req: AuthRequest, res: Response
       streakBonusXp = saved.streakBonusXp;
       streakBonusPercent = saved.streakBonusPercent;
       nextStreak = saved.nextStreak;
+      dailyGameCapReached = Boolean(saved.dailyGameCapReached);
       newlyUnlockedAchievements = saved.newlyUnlockedAchievements;
     } catch (err: any) {
       if (String(err?.message || '').includes('UNIQUE')) {
@@ -4832,6 +4842,7 @@ app.post('/api/games/speed-track/verify', async (req: AuthRequest, res: Response
     streak_bonus_percent: streakBonusPercent,
     daily_streak: nextStreak,
     xp_earned: xpEarned,
+    daily_game_xp_cap_reached: dailyGameCapReached,
     track: trackInfo,
     challenge_date: cycleId,
     next_reset_at: nextResetAt,

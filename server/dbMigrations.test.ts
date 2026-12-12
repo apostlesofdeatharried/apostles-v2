@@ -816,14 +816,19 @@ describe('SQLite additive migrations on legacy Stage 1–6 databases', () => {
       const diag = getModerationActionsDiagnostics(testDb);
       assert.equal(diag.lastMigrationError, null);
 
-      // Verify all 86 canonical active items are available in the shop
-      assert.equal(DEFAULT_SHOP_ITEMS.length, 86);
+      // Verify all curated active items are available in the shop while retired items stay is_active = 0 for legacy owners
+      assert.equal(DEFAULT_SHOP_ITEMS.length, 81);
       const activeCount = (
         testDb.prepare('SELECT COUNT(*) as c FROM shop_items WHERE is_active = 1').get() as { c: number }
       ).c;
-      assert.equal(activeCount, 86, 'After migration all 86 catalog items must be active in shop_items');
+      assert.equal(activeCount, DEFAULT_SHOP_ITEMS.length, 'After migration all active catalog items must be active in shop_items');
 
-      // Verify every category matches exact catalog totals
+      const retiredLegacyShield = testDb
+        .prepare("SELECT id, is_active FROM shop_items WHERE id = 'shield_bog_apostolov'")
+        .get() as { id: string; is_active: number } | undefined;
+      assert.ok(retiredLegacyShield && retiredLegacyShield.is_active === 0, 'Retired legacy shields must remain in DB with is_active = 0');
+
+      // Verify every category matches exact curated catalog totals
       const byCategory = Object.fromEntries(
         (
           testDb
@@ -832,13 +837,13 @@ describe('SQLite additive migrations on legacy Stage 1–6 databases', () => {
         ).map((r) => [r.category, r.c])
       );
       assert.deepEqual(byCategory, {
-        frame: 14,
-        banner: 16,
-        name_style: 11,
+        frame: 12,
+        banner: 15,
+        name_style: 10,
         badge: 11,
         title: 15,
         theme: 8,
-        effect: 11,
+        effect: 10,
       });
 
       // Verify all 4 previous user_inventory purchases survived cleanly (no ON DELETE CASCADE wipe!)
@@ -945,7 +950,7 @@ describe('SQLite additive migrations on legacy Stage 1–6 databases', () => {
       ensureSchemaAndMigrations(testDb);
 
       const totalAchs = (testDb.prepare('SELECT COUNT(*) as c FROM achievements').get() as { c: number }).c;
-      assert.equal(totalAchs, 68, 'All 68 achievements must be synced on legacy database');
+      assert.equal(totalAchs, 72, 'All 72 achievements must be synced on legacy database');
 
       const tierCounts = Object.fromEntries(
         (
@@ -955,7 +960,7 @@ describe('SQLite additive migrations on legacy Stage 1–6 databases', () => {
           }>
         ).map((r) => [r.difficulty_tier, r.c])
       );
-      assert.deepEqual(tierCounts, { easy: 16, medium: 19, hard: 33 });
+      assert.deepEqual(tierCounts, { easy: 16, medium: 19, hard: 37 });
 
       // Legacy user_achievements and XP must remain 100% preserved
       const unlockedIds = (

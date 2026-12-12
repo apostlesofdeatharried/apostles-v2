@@ -423,18 +423,18 @@ export const ShopModal: React.FC<ShopModalProps> = ({ isOpen, onClose }) => {
                     />
                   </div>
 
-                  <div className="pb-0.5 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className={`text-lg sm:text-xl font-sans font-medium tracking-[-0.01em] truncate ${activeNameStyle || 'text-[#E6E8EE]'}`}>
+                  <div className="pb-0.5 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                      <span className={`text-base sm:text-lg font-sans font-medium tracking-[-0.01em] truncate max-w-full ${activeNameStyle || 'text-[#E6E8EE]'}`}>
                         {user?.display_name || user?.nickname || 'Night Apostle'}
                       </span>
                       {renderEquippedTitle(activeTitle, lang, true)}
                       {renderEquippedBadge(activeBadge, lang, true)}
                     </div>
-                    <div className="text-xs text-[#949BA6] font-mono flex items-center gap-2 mt-0.5">
-                      <span>{formatHandle(user?.nickname || 'night_apostle')}</span>
+                    <div className="text-xs text-[#949BA6] font-mono flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 min-w-0">
+                      <span className="truncate max-w-[160px]">{formatHandle(user?.nickname || 'night_apostle')}</span>
                       <span className="opacity-35">·</span>
-                      <span className="tabular-nums">
+                      <span className="tabular-nums shrink-0">
                         Ур. {userLevel} · {user?.xp || 0} XP
                       </span>
                     </div>

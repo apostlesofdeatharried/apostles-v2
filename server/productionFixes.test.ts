@@ -451,7 +451,7 @@ describe('Production fixes: profile email verification, notifications, fast reve
     assert.equal(shopRes1.status, 200);
     assert.match(shopRes1.headers.get('cache-control') || '', /no-store/i);
     const shopBody1 = (await shopRes1.json()) as any;
-    assert.equal(shopBody1.items.length, 86, 'Shop API must return all 86 customization items');
+    assert.equal(shopBody1.items.length, 81, 'Shop API must return all 81 active customization items');
 
     const shopAliasRes = await fetch(`${baseUrl}/api/shop`, {
       headers: { Authorization: `Bearer ${userBToken}` },
@@ -768,7 +768,7 @@ describe('Production fixes: profile email verification, notifications, fast reve
     assert.equal(profRes.status, 200);
     const profBody = (await profRes.json()) as any;
     const allAchs: any[] = profBody.profile.allAchievements;
-    assert.equal(allAchs.length, 60, 'Profile must expose all 60 active (non-archived) achievements for a new user');
+    assert.equal(allAchs.length, 64, 'Profile must expose all 64 active (non-archived) achievements for a new user');
     assert.ok(allAchs.some((a) => a.difficulty_tier === 'medium'), 'Profile must include medium tier');
     assert.ok(allAchs.some((a) => a.difficulty_tier === 'hard'), 'Profile must include hard tier');
 

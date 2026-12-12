@@ -688,6 +688,46 @@ test('scheduleBackgroundCloudBackup coalesces bursts into one S3 PutObject call'
   }
 });
 
+test('extractLyricPairs filters adlibs, backing vocals, repetitions, and intro/outro filler', async () => {
+  const { extractLyricPairs, DAILY_GAME_XP_CAP } = await import('./logic.js');
+  assert.ok(DAILY_GAME_XP_CAP >= 270, 'Daily game XP cap must cover both 12h MSK cycles with max streak bonus');
+
+  const sampleLyrics = `
+[Интро]
+А-а
+(Эй, да, ух)
+Воу, воу, пау
+
+[Припев]
+Мой крестик сделал пируэт, и я смеюсь, как не смеялся раньше
+Мне страшно показать мои картины маслом
+(Ха)
+Месяц покраснел совсем (Ха)
+Близко, я мог достать рукой
+
+[Куплет 1]
+(Uh) Сердце против меня — сто тридцать один удар
+Не отвожу взгляд от зеркал, хоть я ненавижу себя
+Да, да, да, да
+Твои тайны со мной вместе погибнут (О-о)
+
+[Аутро]
+У-у-у
+(Yeah, yeah)
+`;
+
+  const pairs = extractLyricPairs(sampleLyrics);
+  assert.ok(pairs.length >= 3, `Expected at least 3 clean lyric pairs, got ${pairs.length}`);
+  for (const pair of pairs) {
+    for (const line of [pair.prompt, pair.answer]) {
+      assert.ok(!/^\(.*\)$/.test(line), `Pure parenthetical adlib leaked: ${line}`);
+      assert.ok(!/^(?:а-а|у-у-у|воу|да, да)/i.test(line), `Adlib/repetition leaked: ${line}`);
+      assert.ok(!line.includes('(Uh)') && !line.includes('(Ха)') && !line.includes('(О-о)'), `Inline adlib not cleaned: ${line}`);
+    }
+  }
+});
+
+
 
 
 

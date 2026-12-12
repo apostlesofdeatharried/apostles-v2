@@ -1074,134 +1074,45 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ targetNickname }) => {
         onClose={closeShareModal}
       />
 
-      {/* PROFILE HERO CARD (PRESERVES ALL 7 COSMETIC LAYERS) */}
+      {/* PROFILE HERO CARD (PRESERVES ALL 7 COSMETIC LAYERS, CLEAN COMPACT LAYOUT, ZERO OVERFLOW) */}
       <section
         className={`relative overflow-hidden rounded-2xl border shadow-[0_20px_56px_rgba(0,0,0,0.65)] ${
           getProfileThemeStyle(profile.equipped_theme).cardClass
         }`}
       >
         {/* Layer 1 & 2: Banner + Animated Effect Overlay */}
-        <div className="aod-preview-isolate relative h-32 sm:h-40 w-full overflow-hidden border-b border-[rgba(228,231,236,0.06)]">
+        <div className="aod-preview-isolate relative h-28 sm:h-36 w-full overflow-hidden border-b border-[rgba(228,231,236,0.06)]">
           {renderProfileBanner(profile.equipped_banner)}
           {renderProfileEffectOverlay(profile.equipped_effect)}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/30 to-transparent" />
         </div>
 
-        {/* Hero Content Row */}
-        <div className="relative z-10 px-4 sm:px-6 pb-6 -mt-12 sm:-mt-14">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            {/* Layer 3: Avatar + Frame + Identity */}
-            <div className="flex items-end gap-4 min-w-0">
-              <div
-                className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-[#131318] shrink-0 shadow-[0_8px_28px_rgba(0,0,0,0.7)] ${
-                  profile.equipped_frame || 'border border-[rgba(228,231,236,0.18)]'
-                }`}
-              >
-                <ProxiedImage
-                  src={profile.avatar_url}
-                  fallbackSrc={DEFAULT_AVATAR}
-                  alt={profile.display_name || profile.nickname}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="min-w-0 pb-0.5 space-y-1">
-                {/* Layer 4, 5, 6: Name Style + Badge + Title */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1
-                    className={`font-sans text-2xl sm:text-3xl font-medium tracking-[-0.015em] truncate leading-tight ${
-                      profile.equipped_name_style || 'text-[#E6E8EE]'
-                    }`}
-                  >
-                    {profile.display_name || profile.nickname}
-                  </h1>
-                  {renderEquippedBadge(profile.equipped_badge)}
-                  {renderEquippedTitle(profile.equipped_title)}
-                  {(profile.role_id === 'admin' || profile.role_id === 'moderator') && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#8B1E24]/25 border border-[#8B1E24]/55 text-[11px] font-semibold text-[#F1B6BE]">
-                      <Shield className="w-3 h-3" />
-                      {profile.role_id === 'admin'
-                        ? lang === 'ru' ? 'Админ' : 'Admin'
-                        : lang === 'ru' ? 'Модератор' : 'Mod'}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#949BA6]">
-                  <span className="font-mono">{formatHandle(profile.nickname)}</span>
-                  <span className="opacity-35">·</span>
-                  <span className="text-[#F1F3F6] font-semibold tabular-nums">
-                    {lang === 'ru' ? `Уровень ${effectiveLevel}` : `Level ${effectiveLevel}`}
-                  </span>
-                  {!hidden.streak && (
-                    <>
-                      <span className="opacity-35">·</span>
-                      <span className="inline-flex items-center gap-1 text-[#C8CDD5] tabular-nums">
-                        <Flame className="w-3.5 h-3.5 text-[#D94B54]" />
-                        {streakDays} {lang === 'ru' ? 'дн.' : 'd'}
-                        {streakBonusPct > 0 && (
-                          <span className="text-[11px] text-[#E6E8EE] px-1.5 py-0.2 rounded bg-white/[0.08] border border-white/[0.14] font-medium ml-0.5">
-                            +{streakBonusPct}% XP
-                          </span>
-                        )}
-                      </span>
-                    </>
-                  )}
-                </div>
-
-                {profile.custom_status && (
-                  <p className="text-xs sm:text-sm text-[#C8CDD5] truncate max-w-lg">{profile.custom_status}</p>
-                )}
-
-                {(() => {
-                  const safeTelegram = getSafeTelegramLink(profile.telegram);
-                  const safeTikTok = getSafeTikTokLink(profile.tiktok);
-                  if (!safeTelegram && !safeTikTok) return null;
-                  return (
-                    <div className="pt-1 flex flex-wrap items-center gap-2">
-                      {safeTelegram && (
-                        <a
-                          href={safeTelegram.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={safeTelegram.displayHandle}
-                          aria-label={`Telegram ${safeTelegram.displayHandle}`}
-                          className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[rgba(13,13,16,0.86)] border border-[rgba(228,231,236,0.08)] hover:border-[#8B1E24] hover:bg-[#8B1E24]/15 text-[#E4E7EC] hover:text-[#F4F6F9] font-sans text-[11px] sm:text-xs font-medium leading-none transition-colors"
-                        >
-                          <TelegramIcon className="w-3.5 h-3.5 text-[#C8CDD5] group-hover:text-[#D94B54] transition-colors shrink-0" />
-                          <span>Telegram</span>
-                          <ArrowUpRight className="w-3 h-3 text-[#7E8591] group-hover:text-[#D94B54] transition-colors shrink-0" />
-                        </a>
-                      )}
-                      {safeTikTok && (
-                        <a
-                          href={safeTikTok.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={safeTikTok.displayHandle}
-                          aria-label={`TikTok ${safeTikTok.displayHandle}`}
-                          className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[rgba(13,13,16,0.86)] border border-[rgba(228,231,236,0.08)] hover:border-[#8B1E24] hover:bg-[#8B1E24]/15 text-[#E4E7EC] hover:text-[#F4F6F9] font-sans text-[11px] sm:text-xs font-medium leading-none transition-colors"
-                        >
-                          <TikTokIcon className="w-3.5 h-3.5 text-[#C8CDD5] group-hover:text-[#D94B54] transition-colors shrink-0" />
-                          <span>TikTok</span>
-                          <ArrowUpRight className="w-3 h-3 text-[#7E8591] group-hover:text-[#D94B54] transition-colors shrink-0" />
-                        </a>
-                      )}
-                    </div>
-                  );
-                })()}
-              </div>
+        {/* Hero Body: ONLY Avatar overlaps banner; Identity sits cleanly on dark card surface */}
+        <div className="relative z-10 px-4 sm:px-6 pb-5">
+          {/* Row 1: Overlapping Avatar + Right Action Buttons */}
+          <div className="flex items-end justify-between gap-3 -mt-10 sm:-mt-12 mb-3.5">
+            <div
+              className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-[#131318] shrink-0 shadow-[0_8px_28px_rgba(0,0,0,0.75)] ${
+                profile.equipped_frame || 'border-2 border-[rgba(228,231,236,0.18)]'
+              }`}
+            >
+              <ProxiedImage
+                src={profile.avatar_url}
+                fallbackSrc={DEFAULT_AVATAR}
+                alt={profile.display_name || profile.nickname}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center justify-end gap-2 shrink-0 pt-10 sm:pt-12">
               {!isOwnProfile && (
                 <button
                   type="button"
                   onClick={handleToggleFollow}
                   disabled={followLoading}
-                  className={`inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[38px] rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                     profile.isFollowing
                       ? 'bg-[#1B1B22] border border-white/[0.15] text-[#F1F3F6] hover:border-white/[0.28]'
                       : 'bg-[#8B1E24] hover:bg-[#A8242C] text-[#F4F6F9]'
@@ -1209,12 +1120,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ targetNickname }) => {
                 >
                   {profile.isFollowing ? (
                     <>
-                      <UserCheck className="w-4 h-4" />
+                      <UserCheck className="w-3.5 h-3.5" />
                       {lang === 'ru' ? 'Вы подписаны' : 'Following'}
                     </>
                   ) : (
                     <>
-                      <UserPlus className="w-4 h-4" />
+                      <UserPlus className="w-3.5 h-3.5" />
                       {lang === 'ru' ? 'Подписаться' : 'Follow'}
                     </>
                   )}
@@ -1225,9 +1136,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ targetNickname }) => {
                 <button
                   type="button"
                   onClick={() => setIsShopOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-4 min-h-[42px] rounded-xl bg-[#7A141A] hover:bg-[#8B1E24] border border-[#8B1E24]/60 text-[#E6E8EE] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[38px] rounded-xl bg-[#7A141A] hover:bg-[#8B1E24] border border-[#8B1E24]/60 text-[#E6E8EE] text-xs font-medium transition-colors cursor-pointer"
                 >
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingBag className="w-3.5 h-3.5" />
                   {lang === 'ru' ? 'Магазин XP' : 'XP Shop'}
                 </button>
               )}
@@ -1235,10 +1146,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ targetNickname }) => {
               <button
                 type="button"
                 onClick={() => setShareModalOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-3.5 min-h-[44px] rounded-xl bg-[#1B1B22] hover:bg-[#23232D] border border-white/[0.13] text-[#C8CDD5] hover:text-[#F1F3F6] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-[#1B1B22] hover:bg-[#23232D] border border-white/[0.13] text-[#C8CDD5] hover:text-[#F1F3F6] text-xs font-medium transition-colors cursor-pointer"
                 title={lang === 'ru' ? 'Поделиться карточкой профиля' : 'Share profile card'}
               >
-                <Share2 className="w-4 h-4" />
+                <Share2 className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">
                   {lang === 'ru' ? 'Поделиться' : 'Share'}
                 </span>
@@ -1246,18 +1157,124 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ targetNickname }) => {
             </div>
           </div>
 
-          {/* XP Progress Bar + Key Metrics */}
-          <div className="mt-5 pt-4 border-t border-white/[0.1] flex flex-col lg:flex-row lg:items-center gap-4">
-            <div className="flex-1 space-y-2">
-              <div className="flex items-center justify-between text-xs tabular-nums">
+          {/* Row 2: Clean Identity Block (Name, Shield, Badge, Role — wraps cleanly without clipping or overlapping banner) */}
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 min-w-0">
+              <h1
+                className={`font-sans text-xl sm:text-2xl font-semibold tracking-[-0.015em] leading-snug break-words max-w-full ${
+                  profile.equipped_name_style || 'text-[#E6E8EE]'
+                }`}
+              >
+                {profile.display_name || profile.nickname}
+              </h1>
+              {renderEquippedBadge(profile.equipped_badge, lang)}
+              {renderEquippedTitle(profile.equipped_title, lang)}
+              {(profile.role_id === 'admin' || profile.role_id === 'moderator') && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#8B1E24]/25 border border-[#8B1E24]/55 text-[10px] font-semibold text-[#F1B6BE] shrink-0">
+                  <Shield className="w-3 h-3" />
+                  {profile.role_id === 'admin'
+                    ? lang === 'ru' ? 'Админ' : 'Admin'
+                    : lang === 'ru' ? 'Модератор' : 'Mod'}
+                </span>
+              )}
+            </div>
+
+            {/* Compact Meta + Socials Row */}
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-[#949BA6]">
+              <span className="font-mono text-[#B4B9C4] break-all">{formatHandle(profile.nickname)}</span>
+              <span className="opacity-35">·</span>
+              <span className="text-[#F1F3F6] font-semibold tabular-nums">
+                {lang === 'ru' ? `Уровень ${effectiveLevel}` : `Level ${effectiveLevel}`}
+              </span>
+              {!hidden.streak && (
+                <>
+                  <span className="opacity-35">·</span>
+                  <span className="inline-flex items-center gap-1 text-[#C8CDD5] tabular-nums">
+                    <Flame className="w-3.5 h-3.5 text-[#D94B54]" />
+                    {streakDays} {lang === 'ru' ? 'дн.' : 'd'}
+                    {streakBonusPct > 0 && (
+                      <span className="text-[10px] text-[#E6E8EE] px-1.5 py-0.5 rounded bg-white/[0.08] border border-white/[0.14] font-medium ml-0.5 leading-none">
+                        +{streakBonusPct}%
+                      </span>
+                    )}
+                  </span>
+                </>
+              )}
+              {profile.favorite_track && (
+                <>
+                  <span className="opacity-35 hidden sm:inline">·</span>
+                  <span className="inline-flex items-center gap-1 text-[#B4B9C4] max-w-[240px] truncate" title={profile.favorite_track}>
+                    <Music className="w-3 h-3 text-[#D94B54] shrink-0" />
+                    <span className="truncate">{profile.favorite_track}</span>
+                  </span>
+                </>
+              )}
+              {(() => {
+                const safeTelegram = getSafeTelegramLink(profile.telegram);
+                const safeTikTok = getSafeTikTokLink(profile.tiktok);
+                if (!safeTelegram && !safeTikTok) return null;
+                return (
+                  <div className="inline-flex flex-wrap items-center gap-1.5 sm:ml-auto">
+                    {safeTelegram && (
+                      <a
+                        href={safeTelegram.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={safeTelegram.displayHandle}
+                        aria-label={`Telegram ${safeTelegram.displayHandle}`}
+                        className="group inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[rgba(13,13,16,0.86)] border border-[rgba(228,231,236,0.08)] hover:border-[#8B1E24] hover:bg-[#8B1E24]/15 text-[#E4E7EC] font-sans text-[11px] font-medium leading-none transition-colors"
+                      >
+                        <TelegramIcon className="w-3 h-3 text-[#C8CDD5] group-hover:text-[#D94B54] transition-colors shrink-0" />
+                        <span>Telegram</span>
+                        <ArrowUpRight className="w-2.5 h-2.5 text-[#7E8591] group-hover:text-[#D94B54] transition-colors shrink-0" />
+                      </a>
+                    )}
+                    {safeTikTok && (
+                      <a
+                        href={safeTikTok.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={safeTikTok.displayHandle}
+                        aria-label={`TikTok ${safeTikTok.displayHandle}`}
+                        className="group inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[rgba(13,13,16,0.86)] border border-[rgba(228,231,236,0.08)] hover:border-[#8B1E24] hover:bg-[#8B1E24]/15 text-[#E4E7EC] font-sans text-[11px] font-medium leading-none transition-colors"
+                      >
+                        <TikTokIcon className="w-3 h-3 text-[#C8CDD5] group-hover:text-[#D94B54] transition-colors shrink-0" />
+                        <span>TikTok</span>
+                        <ArrowUpRight className="w-2.5 h-2.5 text-[#7E8591] group-hover:text-[#D94B54] transition-colors shrink-0" />
+                      </a>
+                    )}
+                  </div>
+                );
+              })()}
+            </div>
+
+            {/* Integrated Status & Bio (compact, no extra cluttered floating card below) */}
+            {(profile.custom_status || profile.bio) && (
+              <div className="pt-1 space-y-1 max-w-2xl">
+                {profile.custom_status && (
+                  <p className="text-xs text-[#D5D9E2] font-medium break-words">{profile.custom_status}</p>
+                )}
+                {profile.bio && (
+                  <p className="text-xs sm:text-[13px] text-[#9AA0AC] leading-relaxed whitespace-pre-line break-words line-clamp-3">
+                    {profile.bio}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Compact XP Progress Bar + 4 Aligned Key Metrics */}
+          <div className="mt-4 pt-4 border-t border-white/[0.08] flex flex-col lg:flex-row lg:items-center gap-4">
+            <div className="flex-1 min-w-0 space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] tabular-nums">
                 <span className="text-[#949BA6]">
-                  {lang === 'ru' ? `Прогресс уровня ${effectiveLevel}` : `Level ${effectiveLevel} XP`}
+                  {lang === 'ru' ? `Уровень ${effectiveLevel}` : `Level ${effectiveLevel}`}
                 </span>
                 <span className="font-mono font-semibold text-[#F1F3F6]">
                   {levelInfo.currentLevelXp} / {levelInfo.nextLevelXp} XP
                 </span>
               </div>
-              <div className="h-2 w-full rounded-full bg-white/[0.08] overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-[#8B1E24] to-[#D94B54] transition-all duration-500"
                   style={{ width: `${Math.min(100, Math.max(0, levelInfo.progressPercent))}%` }}
@@ -1265,32 +1282,22 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ targetNickname }) => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs tabular-nums shrink-0 lg:pl-5 lg:border-l lg:border-white/[0.1]">
-              <div>
-                <div className="text-[11px] text-[#949BA6]">
-                  {lang === 'ru' ? 'Баланс' : 'Balance'}
-                </div>
-                <div className="font-mono text-sm text-[#F1F3F6] font-bold mt-0.5">{profile.xp} XP</div>
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 text-xs tabular-nums shrink-0 lg:pl-5 lg:border-l lg:border-white/[0.08]">
+              <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] px-2.5 py-1.5">
+                <div className="text-[10px] text-[#8A919E] truncate">{lang === 'ru' ? 'Баланс' : 'Balance'}</div>
+                <div className="font-mono text-xs sm:text-sm text-[#F1F3F6] font-semibold mt-0.5 truncate">{profile.xp} XP</div>
               </div>
-              <div>
-                <div className="text-[11px] text-[#949BA6]">
-                  {lang === 'ru' ? 'Наслушано' : 'Listened'}
-                </div>
-                <div className="font-mono text-sm text-[#E4E7EC] font-medium mt-0.5">{formatListeningTime(totalListenSeconds, lang)}</div>
+              <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] px-2.5 py-1.5">
+                <div className="text-[10px] text-[#8A919E] truncate">{lang === 'ru' ? 'Эфир' : 'Listened'}</div>
+                <div className="font-mono text-xs sm:text-sm text-[#E4E7EC] font-medium mt-0.5 truncate">{formatListeningTime(totalListenSeconds, lang)}</div>
               </div>
-              <div>
-                <div className="text-[11px] text-[#949BA6]">
-                  {lang === 'ru' ? 'Достижения' : 'Badges'}
-                </div>
-                <div className="font-mono text-sm text-[#E4E7EC] font-medium mt-0.5">
-                  {unlockedCount}/{allAchievements.length}
-                </div>
+              <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] px-2.5 py-1.5">
+                <div className="text-[10px] text-[#8A919E] truncate">{lang === 'ru' ? 'Награды' : 'Badges'}</div>
+                <div className="font-mono text-xs sm:text-sm text-[#E4E7EC] font-medium mt-0.5">{unlockedCount}/{allAchievements.length}</div>
               </div>
-              <div>
-                <div className="text-[11px] text-[#949BA6]">
-                  {lang === 'ru' ? 'Подписчики' : 'Followers'}
-                </div>
-                <div className="font-mono text-sm text-[#E4E7EC] font-medium mt-0.5">{profile.followers_count || 0}</div>
+              <div className="rounded-lg bg-white/[0.025] border border-white/[0.06] px-2.5 py-1.5">
+                <div className="text-[10px] text-[#8A919E] truncate">{lang === 'ru' ? 'Подписчики' : 'Followers'}</div>
+                <div className="font-mono text-xs sm:text-sm text-[#E4E7EC] font-medium mt-0.5">{profile.followers_count || 0}</div>
               </div>
             </div>
           </div>
@@ -1328,21 +1335,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ targetNickname }) => {
       </nav>
 
       <div key={activeTab} className="aod-tab-enter">
-      {/* TAB 1: ОБЗОР И СТАТИСТИКА */}
+      {/* TAB 1: ОБЗОР И СТАТИСТИКА (COMPACT, STRUCTURED) */}
       {activeTab === 'overview' && (
-        <div className="space-y-5">
-          {profile.bio && (
-            <div className="rounded-2xl aod-liquid-glass-card px-5 py-4">
-              <div className="text-xs font-semibold text-[#949BA6] mb-1.5">
-                {lang === 'ru' ? 'О себе' : 'About'}
-              </div>
-              <p className="text-sm text-[#C8CDD5] leading-relaxed whitespace-pre-line">{profile.bio}</p>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Game Statistics Card */}
-            <div className="rounded-2xl aod-liquid-glass-card p-5 space-y-4">
+            <div className="rounded-2xl aod-liquid-glass-card p-4 sm:p-5 space-y-3.5">
               <h2 className="text-sm font-semibold text-[#F1F3F6] flex items-center gap-2">
                 <Gamepad2 className="w-4 h-4 text-[#D94B54]" />
                 {lang === 'ru' ? 'Игровая статистика' : 'Game Statistics'}
@@ -1354,151 +1352,138 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ targetNickname }) => {
                   label={lang === 'ru' ? 'Подробная игровая статистика скрыта настройками приватности.' : 'Game stats are hidden.'}
                 />
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 tabular-nums">
-                  <div className="rounded-xl border border-white/[0.08] bg-[#18181F] p-3.5">
-                    <div className="text-[11px] text-[#949BA6]">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 tabular-nums">
+                  <div className="rounded-xl border border-white/[0.07] bg-[#16161C] p-3">
+                    <div className="text-[11px] text-[#949BA6] truncate">
                       {lang === 'ru' ? 'Всего игр' : 'Total Games'}
                     </div>
-                    <div className="font-mono text-lg font-bold text-[#F1F3F6] mt-1">{profile.games_played ?? 0}</div>
+                    <div className="font-mono text-base font-bold text-[#F1F3F6] mt-0.5">{profile.games_played ?? 0}</div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#18181F] p-3.5">
-                    <div className="text-[11px] text-[#949BA6]">
+                  <div className="rounded-xl border border-white/[0.07] bg-[#16161C] p-3">
+                    <div className="text-[11px] text-[#949BA6] truncate">
                       {lang === 'ru' ? 'Угадай трек' : 'Guess Track'}
                     </div>
-                    <div className="font-mono text-lg font-bold text-[#F1F3F6] mt-1">
+                    <div className="font-mono text-base font-bold text-[#F1F3F6] mt-0.5">
                       {profile.guess_track_wins ?? 0}
-                      <span className="text-xs font-normal text-[#949BA6]"> / {profile.guess_track_played ?? 0}</span>
+                      <span className="text-[11px] font-normal text-[#949BA6]"> / {profile.guess_track_played ?? 0}</span>
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#18181F] p-3.5">
-                    <div className="text-[11px] text-[#949BA6]">
+                  <div className="rounded-xl border border-white/[0.07] bg-[#16161C] p-3">
+                    <div className="text-[11px] text-[#949BA6] truncate">
                       {lang === 'ru' ? 'Викторина (5/5)' : 'Quiz (5/5)'}
                     </div>
-                    <div className="font-mono text-lg font-bold text-[#E6E8EE] mt-1">
+                    <div className="font-mono text-base font-bold text-[#E6E8EE] mt-0.5">
                       {profile.quiz_played ?? 0}
-                      <span className="text-xs font-normal text-[#B4B9C4]"> ({profile.quiz_perfect_runs ?? 0})</span>
+                      <span className="text-[11px] font-normal text-[#B4B9C4]"> ({profile.quiz_perfect_runs ?? 0})</span>
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#18181F] p-3.5">
-                    <div className="text-[11px] text-[#949BA6]">
+                  <div className="rounded-xl border border-white/[0.07] bg-[#16161C] p-3">
+                    <div className="text-[11px] text-[#949BA6] truncate">
                       {lang === 'ru' ? 'Строчки' : 'Guess Lyric'}
                     </div>
-                    <div className="font-mono text-lg font-bold text-[#F1F3F6] mt-1">
+                    <div className="font-mono text-base font-bold text-[#F1F3F6] mt-0.5">
                       {profile.guess_lyrics_wins ?? 0}
-                      <span className="text-xs font-normal text-[#949BA6]"> / {profile.guess_lyrics_played ?? 0}</span>
+                      <span className="text-[11px] font-normal text-[#949BA6]"> / {profile.guess_lyrics_played ?? 0}</span>
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#18181F] p-3.5">
-                    <div className="text-[11px] text-[#949BA6]">
+                  <div className="rounded-xl border border-white/[0.07] bg-[#16161C] p-3">
+                    <div className="text-[11px] text-[#949BA6] truncate">
                       {lang === 'ru' ? 'Реверс' : 'Reverse Track'}
                     </div>
-                    <div className="font-mono text-lg font-bold text-[#F1F3F6] mt-1">
+                    <div className="font-mono text-base font-bold text-[#F1F3F6] mt-0.5">
                       {profile.reverse_track_wins ?? 0}
-                      <span className="text-xs font-normal text-[#949BA6]"> / {profile.reverse_track_played ?? 0}</span>
+                      <span className="text-[11px] font-normal text-[#949BA6]"> / {profile.reverse_track_played ?? 0}</span>
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#18181F] p-3.5">
-                    <div className="text-[11px] text-[#949BA6]">
+                  <div className="rounded-xl border border-white/[0.07] bg-[#16161C] p-3">
+                    <div className="text-[11px] text-[#949BA6] truncate">
                       {lang === 'ru' ? '0.5x / 2.5x' : '0.5x / 2.5x'}
                     </div>
-                    <div className="font-mono text-lg font-bold text-[#F1F3F6] mt-1">
+                    <div className="font-mono text-base font-bold text-[#F1F3F6] mt-0.5">
                       {profile.speed_track_wins ?? 0}
-                      <span className="text-xs font-normal text-[#949BA6]"> / {profile.speed_track_played ?? 0}</span>
+                      <span className="text-[11px] font-normal text-[#949BA6]"> / {profile.speed_track_played ?? 0}</span>
                     </div>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Daily Streak & Multiplier Card */}
-            <div className="rounded-2xl aod-liquid-glass-card p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-[#E6E8EE] flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#A8242C]" />
-                  {lang === 'ru' ? 'Серия дней (МСК)' : 'Daily Streak (MSK)'}
-                </h2>
-                {!hidden.streak && (
-                  <span className="font-mono text-xs font-semibold text-[#E6E8EE] px-2 py-0.5 rounded bg-white/[0.08] border border-white/[0.16] tabular-nums">
-                    +{streakBonusPct}% XP
-                  </span>
+            {/* Unified Activity Card: Daily Streak + Archive Listening */}
+            <div className="rounded-2xl aod-liquid-glass-card p-4 sm:p-5 flex flex-col justify-between gap-4">
+              {/* Streak Section */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-semibold text-[#E6E8EE] flex items-center gap-2">
+                    <Flame className="w-4 h-4 text-[#A8242C]" />
+                    {lang === 'ru' ? 'Серия дней (МСК)' : 'Daily Streak (MSK)'}
+                  </h2>
+                  {!hidden.streak && (
+                    <span className="font-mono text-[11px] font-semibold text-[#E6E8EE] px-2 py-0.5 rounded bg-white/[0.08] border border-white/[0.14] tabular-nums">
+                      +{streakBonusPct}% XP
+                    </span>
+                  )}
+                </div>
+
+                {hidden.streak ? (
+                  <HiddenSectionCard
+                    nickname={profile.nickname}
+                    label={lang === 'ru' ? 'Серия активности скрыта настройками приватности.' : 'Streak is hidden.'}
+                  />
+                ) : (
+                  <div className="rounded-xl border border-white/[0.07] bg-[#16161C] p-3.5 space-y-2">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="font-mono text-2xl font-bold text-[#F1F3F6] tabular-nums">{streakDays}</span>
+                        <span className="text-xs text-[#949BA6]">{lang === 'ru' ? 'дней подряд' : 'days in a row'}</span>
+                      </div>
+                      <span className="font-mono text-[11px] text-[#949BA6] tabular-nums">
+                        {Math.min(10, streakDays)}/10 {lang === 'ru' ? 'до макс.' : 'to max'}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#8B1E24] to-[#D94B54] transition-all duration-500"
+                        style={{ width: `${Math.min(100, (streakBonusPct / 50) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
                 )}
               </div>
 
-              {hidden.streak ? (
-                <HiddenSectionCard
-                  nickname={profile.nickname}
-                  label={lang === 'ru' ? 'Серия активности скрыта настройками приватности.' : 'Streak is hidden.'}
-                />
-              ) : (
-                <div className="rounded-xl border border-white/[0.08] bg-[#18181F] p-4 space-y-3">
-                  <div className="flex items-baseline justify-between">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-mono text-3xl font-bold text-[#F1F3F6] tabular-nums">
-                        {streakDays}
+              {/* Listening Time Section */}
+              <div className="pt-3 border-t border-white/[0.07] space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-semibold text-[#E6E8EE] flex items-center gap-1.5">
+                    <Headphones className="w-3.5 h-3.5 text-[#A8242C]" />
+                    {lang === 'ru' ? 'Наслушано в архиве' : 'Archive Listening'}
+                  </div>
+                  <span className="font-mono text-sm font-bold text-[#E6E8EE] tabular-nums">
+                    {formatListeningTime(totalListenSeconds, lang)}
+                  </span>
+                </div>
+
+                {isOwnProfile && (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
+                      <span className="text-[#949BA6]">
+                        {lang === 'ru'
+                          ? `Сегодня: ${Math.min(60, Math.floor(dailyListenSeconds / 60))} / ${Math.floor(DAILY_LISTEN_MAX_SECONDS / 60)} мин`
+                          : `Today: ${Math.min(60, Math.floor(dailyListenSeconds / 60))} / ${Math.floor(DAILY_LISTEN_MAX_SECONDS / 60)} min`}
                       </span>
-                      <span className="text-xs text-[#949BA6]">
-                        {lang === 'ru' ? 'дней подряд' : 'days in a row'}
+                      <span className="font-mono font-semibold text-[#E6E8EE]">
+                        +{dailyListenXpAwarded} / {DAILY_LISTEN_XP_CAP} XP
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-[#949BA6] tabular-nums">
-                      {Math.min(10, streakDays)}/10 {lang === 'ru' ? 'до макс.' : 'to max'}
-                    </span>
+                    <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#8B1E24] to-[#D94B54] transition-all duration-300"
+                        style={{ width: `${Math.min(100, Math.round((dailyListenSeconds / DAILY_LISTEN_MAX_SECONDS) * 100))}%` }}
+                      />
+                    </div>
                   </div>
-
-                  <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-[#8B1E24] to-[#D94B54] transition-all duration-500"
-                      style={{ width: `${Math.min(100, (streakBonusPct / 50) * 100)}%` }}
-                    />
-                  </div>
-
-                  <p className="text-xs text-[#949BA6] leading-relaxed">
-                    {lang === 'ru'
-                      ? 'Проходите минимум одну игру или викторину в день по МСК (UTC+3). Каждый день серии даёт +5% к XP в играх (до +50%).'
-                      : 'Complete at least one daily game or quiz per Moscow day (UTC+3). Each streak day grants +5% game XP (up to +50%).'}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Real Listening Time Card */}
-          <div className="rounded-2xl aod-liquid-glass-card p-5 space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#E6E8EE] flex items-center gap-2">
-                <Headphones className="w-4 h-4 text-[#A8242C]" />
-                {lang === 'ru' ? 'Наслушано в архиве' : 'Archive Listening Time'}
-              </h2>
-              <span className="font-mono text-base font-bold text-[#E6E8EE] tabular-nums">
-                {formatListeningTime(totalListenSeconds, lang)}
-              </span>
-            </div>
-
-            {isOwnProfile && (
-              <div className="space-y-2.5 pt-2.5 border-t border-white/[0.08]">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
-                  <span className="text-[#B4B9C4]">
-                    {lang === 'ru'
-                      ? `Сегодня засчитано: ${Math.min(60, Math.floor(dailyListenSeconds / 60))} / ${Math.floor(DAILY_LISTEN_MAX_SECONDS / 60)} мин`
-                      : `Today counted: ${Math.min(60, Math.floor(dailyListenSeconds / 60))} / ${Math.floor(DAILY_LISTEN_MAX_SECONDS / 60)} min`}
-                  </span>
-                  <span className="font-mono font-semibold text-[#E6E8EE]">
-                    +{dailyListenXpAwarded} / {DAILY_LISTEN_XP_CAP} XP {lang === 'ru' ? 'сегодня' : 'today'}
-                  </span>
-                </div>
-                <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#8B1E24] to-[#D94B54] transition-all duration-300"
-                    style={{ width: `${Math.min(100, Math.round((dailyListenSeconds / DAILY_LISTEN_MAX_SECONDS) * 100))}%` }}
-                  />
-                </div>
-                <p className="text-xs text-[#949BA6] leading-relaxed">
-                  {lang === 'ru'
-                    ? '+10 XP за каждые 10 минут чистого прослушивания треков в плеере (до 60 минут / +60 XP в сутки по МСК).'
-                    : '+10 XP per 10 minutes of active unmuted playback (up to 60 min / +60 XP per MSK day).'}
-                </p>
+                )}
               </div>
-            )}
+            </div>
           </div>
 
           {/* Featured Showcase Achievements */}

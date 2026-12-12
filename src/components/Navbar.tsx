@@ -658,17 +658,17 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
       {/* ==================================================================== */}
       {/* STICKY MATTE TOP HEADER (Desktop + Mobile)                           */}
       {/* ==================================================================== */}
-      <header className="sticky top-0 z-30 w-full aod-liquid-glass-bar border-b xl:pl-16">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-7 h-14 xl:h-16 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 w-full max-w-[100vw] aod-liquid-glass-bar border-b xl:pl-16 aod-safe-top">
+        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-5 lg:px-7 h-14 xl:h-16 flex items-center justify-between gap-2 sm:gap-3 min-w-0">
           {/* Left: Official Rose Emblem + APOSTLES OF DEATHMARRIED Wordmark */}
           <button
             type="button"
             onClick={() => onSelectTab('home')}
-            className="flex items-center gap-2.5 sm:gap-3 shrink-0 cursor-pointer group"
+            className="flex items-center gap-2 sm:gap-3 min-w-0 shrink cursor-pointer group"
           >
             <CrimsonRoseMark size="sm" />
-            <div className="text-left leading-none">
-              <span className="aod-serif-brand aod-serif-brand-header block text-[11.5px] sm:text-[13.5px] lg:text-[15px] text-[#E4E7EC] group-hover:text-white whitespace-nowrap">
+            <div className="text-left leading-none min-w-0">
+              <span className="aod-serif-brand aod-serif-brand-header block text-[10.5px] sm:text-[13.5px] lg:text-[15px] text-[#E4E7EC] group-hover:text-white truncate">
                 APOSTLES OF DEATHMARRIED
               </span>
             </div>
@@ -868,18 +868,18 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
               </>
             ) : (
               /* Guest Auth Buttons */
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => openAuth('login')}
-                  className="h-9 sm:h-10 px-3 sm:px-4 rounded-xl aod-glass-btn text-xs sm:text-[13px] font-medium text-[#A8AEBA] hover:text-[#E4E7EC] whitespace-nowrap cursor-pointer"
+                  className="h-9 sm:h-10 px-2.5 sm:px-4 rounded-xl aod-glass-btn text-[11.5px] sm:text-[13px] font-medium text-[#A8AEBA] hover:text-[#E4E7EC] whitespace-nowrap cursor-pointer"
                 >
                   {lang === 'ru' ? 'Войти' : 'Sign In'}
                 </button>
                 <button
                   type="button"
                   onClick={() => openAuth('register')}
-                  className="aod-crimson-sheen h-9 sm:h-10 px-3.5 sm:px-4 rounded-xl bg-[#7A141A] hover:bg-[#8B1E24] text-[#E4E7EC] text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer"
+                  className="aod-crimson-sheen h-9 sm:h-10 px-2.5 sm:px-4 rounded-xl bg-[#7A141A] hover:bg-[#8B1E24] text-[#E4E7EC] text-[11.5px] sm:text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer"
                 >
                   {lang === 'ru' ? 'Регистрация' : 'Register'}
                 </button>
@@ -893,7 +893,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
       {/* MOBILE LIVE SEARCH OVERLAY                                           */}
       {/* ==================================================================== */}
       {mobileSearchOpen && (
-        <div className="md:hidden fixed inset-0 z-[70] bg-[#060608]/96 backdrop-blur-lg flex flex-col animate-fadeIn">
+        <div className="md:hidden fixed inset-0 z-[70] bg-[#060608]/96 backdrop-blur-lg flex flex-col animate-fadeIn aod-safe-top aod-safe-bottom">
           <div className="p-3 border-b border-[rgba(228,231,236,0.07)] flex items-center gap-2">
             <form onSubmit={handleSearchSubmit} className="relative flex-1">
               <Search className="w-4 h-4 text-[#636975] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -939,9 +939,9 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
       {/* ==================================================================== */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="xl:hidden fixed bottom-0 left-0 right-0 z-40 aod-liquid-glass-bar border-t pb-[env(safe-area-inset-bottom)]"
+        className="xl:hidden fixed bottom-0 inset-x-0 w-full max-w-[100vw] box-border overflow-x-clip z-40 aod-liquid-glass-bar border-t pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
       >
-        <div className="max-w-lg mx-auto px-1.5 h-16 grid grid-cols-5 items-center">
+        <div className="w-full max-w-lg mx-auto px-1 h-16 grid grid-cols-5 items-center">
           {(
             [
               { id: 'home', label: lang === 'ru' ? 'Главная' : 'Home', icon: Home, active: currentTab === 'home', onClick: () => onSelectTab('home') },
@@ -971,7 +971,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
                 key={item.id}
                 type="button"
                 onClick={item.onClick}
-                className={`min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors relative cursor-pointer ${
+                className={`min-w-0 w-full px-0.5 min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors relative cursor-pointer ${
                   item.active ? 'text-[#E4E7EC]' : 'text-[#636975] hover:text-[#A8AEBA]'
                 }`}
               >
@@ -989,7 +989,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ currentTab, onSelectT
                     </span>
                   )}
                 </div>
-                <span className={`text-[10.5px] leading-none ${item.active ? 'font-medium text-[#E4E7EC]' : 'font-normal'}`}>
+                <span className={`text-[10px] sm:text-[10.5px] leading-none truncate max-w-full ${item.active ? 'font-medium text-[#E4E7EC]' : 'font-normal'}`}>
                   {item.label}
                 </span>
               </button>

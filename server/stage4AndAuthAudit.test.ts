@@ -155,13 +155,13 @@ describe('Stage 4 & Auth/Profile Audit: auto-heal, level preservation, XP caps, 
     assert.equal(vetProf.level, 8, 'Existing veteran level must NEVER be downgraded by new XP curve');
   });
 
-  it('2. Daily MSK XP caps (140 game / 25 social) & zero XP for self-reactions are strictly enforced', async () => {
+  it('2. Daily MSK XP caps (300 game / 25 social) & zero XP for self-reactions are strictly enforced', async () => {
     const album = dbMod.db.prepare('SELECT id FROM albums LIMIT 1').get() as { id: string };
 
-    // Pre-seed 137 XP of today's MSK game XP for orphan_goth
+    // Pre-seed 297 XP of today's MSK game XP for orphan_goth (3 remaining under 300 cap)
     dbMod.db.prepare(`
       INSERT INTO xp_transactions (id, user_id, amount, source, details, created_at)
-      VALUES ('xpt_cap_game', 'usr_orphan', 137, 'guess_track', 'Pre-cap test', datetime('now'))
+      VALUES ('xpt_cap_game', 'usr_orphan', 297, 'guess_track', 'Pre-cap test', datetime('now'))
     `).run();
 
     const roundRes = await fetch(`${baseUrl}/api/games/guess-track/round`, {
@@ -182,7 +182,7 @@ describe('Stage 4 & Auth/Profile Audit: auto-heal, level preservation, XP caps, 
     });
     assert.equal(verifyRes.status, 200);
     const verifyBody = (await verifyRes.json()) as any;
-    assert.ok(verifyBody.xp_earned <= 3, `Game XP must be clamped to <= 3 remaining of 140 cap, got ${verifyBody.xp_earned}`);
+    assert.ok(verifyBody.xp_earned <= 3, `Game XP must be clamped to <= 3 remaining of 300 cap, got ${verifyBody.xp_earned}`);
 
     // Peer creates a rating-only review (auto-approved), then self-reacts -> 0 XP; veteran reacts -> +3 XP
     const revRes = await fetch(`${baseUrl}/api/reviews`, {

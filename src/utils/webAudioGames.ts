@@ -45,6 +45,15 @@ export interface UnlockedAudioContextResult {
  * Triggers a silent 1-sample node + ctx.resume() inside the gesture stack so Web Audio unlocks reliably.
  */
 export function unlockAudioContextWithResume(): UnlockedAudioContextResult {
+  // Suppress & clear official archive Media Session when mini-game audio runs
+  try {
+    window.dispatchEvent(new CustomEvent('aod-minigame-audio-start'));
+    if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+      navigator.mediaSession.metadata = null;
+      navigator.mediaSession.playbackState = 'none';
+    }
+  } catch {}
+
   const Ctor =
     window.AudioContext ||
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;

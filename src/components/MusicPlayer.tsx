@@ -830,7 +830,7 @@ export const MusicPlayer: React.FC = React.memo(() => {
             handleMiniBarTap();
           }
         }}
-        className={`fixed left-3 right-3 xl:left-[88px] xl:right-6 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] xl:bottom-3.5 z-30 max-w-[1180px] mx-auto rounded-xl aod-liquid-glass-player transition-all duration-200 md:cursor-default cursor-pointer ${
+        className={`fixed left-2.5 right-2.5 sm:left-3 sm:right-3 xl:left-[88px] xl:right-6 bottom-[calc(4.35rem+env(safe-area-inset-bottom))] xl:bottom-3.5 z-30 max-w-[calc(100vw-1.25rem)] sm:max-w-[1180px] mx-auto rounded-xl overflow-hidden aod-liquid-glass-player transition-all duration-200 md:cursor-default cursor-pointer ${
           isPlaying ? 'aod-liquid-glass-player-playing' : ''
         }`}
         role="region"

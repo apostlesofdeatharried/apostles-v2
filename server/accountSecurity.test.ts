@@ -165,8 +165,8 @@ test('stateless HMAC email verification tokens validate email, code, purpose, us
   assert.equal(normalizePromoCode('DeathMarried'), 'deathmarried');
 });
 
-test('ACHIEVEMENT_CATALOG preserves all legacy slugs, archives trivial ones, and includes Stage 4 hard & secret milestones (68 total)', () => {
-  assert.equal(ACHIEVEMENT_CATALOG.length, 68);
+test('ACHIEVEMENT_CATALOG preserves all legacy slugs, archives trivial ones, and includes balanced hard & secret milestones (72 total)', () => {
+  assert.equal(ACHIEVEMENT_CATALOG.length, 72);
   assert.equal(ARCHIVED_ACHIEVEMENT_SLUGS.size, 8);
 
   const ids = new Set<string>();
@@ -184,17 +184,17 @@ test('ACHIEVEMENT_CATALOG preserves all legacy slugs, archives trivial ones, and
     if (a.slug === 'archive_initiate') {
       assert.equal(a.xp_reward, 0, 'Starter archive_initiate must stay 0 XP for clean 0-XP registration');
     } else if (a.difficulty_tier === 'easy') {
-      assert.ok(a.xp_reward >= 10 && a.xp_reward <= 25, `Easy ${a.slug} XP out of 10-25: ${a.xp_reward}`);
+      assert.ok(a.xp_reward >= 10 && a.xp_reward <= 20, `Easy ${a.slug} XP out of 10-20: ${a.xp_reward}`);
     } else if (a.difficulty_tier === 'medium') {
-      assert.ok(a.xp_reward >= 50 && a.xp_reward <= 150, `Medium ${a.slug} XP out of 50-150: ${a.xp_reward}`);
+      assert.ok(a.xp_reward >= 25 && a.xp_reward <= 60, `Medium ${a.slug} XP out of 25-60: ${a.xp_reward}`);
     } else if (a.difficulty_tier === 'hard') {
-      assert.ok(a.xp_reward >= 150 && a.xp_reward <= 800, `Hard ${a.slug} XP out of 150-800: ${a.xp_reward}`);
+      assert.ok(a.xp_reward >= 30 && a.xp_reward <= 240, `Hard ${a.slug} XP out of 30-240: ${a.xp_reward}`);
     }
   }
 
   assert.equal(byTier.easy, 16);
   assert.equal(byTier.medium, 19);
-  assert.equal(byTier.hard, 33);
+  assert.equal(byTier.hard, 37);
 
   // Every single one of the 35 legacy slugs must remain present (for historical user unlocks)
   const legacySlugs = [
@@ -264,16 +264,16 @@ test('evaluateAchievementSlugs excludes archived trivial badges from new unlocks
   const veteran = evaluateAchievementSlugs({
     isRegistered: true,
     hasCustomProfile: true,
-    gamesPlayed: 25,
-    guessTrackPlayed: 18,
-    guessTrackWins: 16,
-    guessLyricsWins: 5,
-    reverseTrackWins: 5,
-    speedTrackWins: 5,
-    quizPlayed: 10,
-    quizWins: 5,
-    quizPerfectRuns: 5,
-    dailyStreak: 60,
+    gamesPlayed: 120,
+    guessTrackPlayed: 25,
+    guessTrackWins: 20,
+    guessLyricsWins: 12,
+    reverseTrackWins: 12,
+    speedTrackWins: 12,
+    quizPlayed: 20,
+    quizWins: 15,
+    quizPerfectRuns: 15,
+    dailyStreak: 90,
     totalXp: 3600,
     level: 10,
     purchasesCount: 15,
@@ -294,7 +294,7 @@ test('evaluateAchievementSlugs excludes archived trivial badges from new unlocks
     clickedSecretRose: true,
     lyricsOpenedCount: 12,
     shareCardCount: 1,
-    totalGameWins: 36,
+    totalGameWins: 100,
     distinctGamesPlayed: 5,
     distinctGamesWon: 5,
     bestGameWinStreak: 15,
@@ -327,7 +327,11 @@ test('evaluateAchievementSlugs excludes archived trivial badges from new unlocks
   assert.ok(veteran.includes('secret_nocturnal_critic'));
   assert.ok(veteran.includes('meta_collector_20'));
   assert.ok(veteran.includes('meta_legend_35'));
-  assert.equal(veteran.length, 68 - ARCHIVED_ACHIEVEMENT_SLUGS.size);
+  assert.ok(veteran.includes('streak_90'));
+  assert.ok(veteran.includes('game_wins_100'));
+  assert.ok(veteran.includes('all_modes_10'));
+  assert.ok(veteran.includes('quiz_perfect_15'));
+  assert.equal(veteran.length, 72 - ARCHIVED_ACHIEVEMENT_SLUGS.size);
 
   // Verify numeric progress reporting
   const partialMetrics = {
